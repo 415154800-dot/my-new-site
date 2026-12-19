@@ -128,12 +128,272 @@
       50% { transform: translateY(-8px); }
     }
     .animate-float { animation: floatSlow 5.5s ease-in-out infinite; }
+
+    /* ===== Modern obsidian / champagne visual system ===== */
+    :root {
+      --bg-void: #09090B;
+      --gold-champagne: #E8C98E;
+      --gold-main: #C8A464;
+      --gold-deep: #927348;
+      --glass-line: rgba(232, 201, 142, 0.14);
+      --glass-fill: rgba(255, 255, 255, 0.03);
+    }
+    html { background: #09090B; scroll-padding-top: 84px; }
+    body {
+      background-color: #09090B;
+      background-image:
+        radial-gradient(ellipse 78% 34% at 50% -8%, rgba(127, 29, 29, 0.20), transparent 72%),
+        radial-gradient(ellipse 58% 28% at 50% 36%, rgba(200, 164, 100, 0.055), transparent 75%);
+      background-attachment: scroll;
+      color: #F4F1EB;
+    }
+    .imperial-bg::after { display: none; }
+    .imperial-bg::before { opacity: 0.018; }
+    .text-gold {
+      background: linear-gradient(112deg, #F1DDB5 0%, #E8C98E 48%, #C8A464 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .luxury-card {
+      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(232, 201, 142, 0.14);
+      box-shadow: 0 16px 44px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.075);
+      transition: transform .28s ease, border-color .28s ease, background .28s ease;
+    }
+    .luxury-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(232,201,142,.26);
+      box-shadow: 0 20px 48px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.10);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #F0D9AA 0%, #D8B978 48%, #B99150 100%);
+      color: #17130D;
+      box-shadow: 0 5px 18px rgba(200,164,100,.16), inset 0 1px 0 rgba(255,255,255,.55);
+      font-weight: 700;
+    }
+    .btn-gold:hover { filter: brightness(1.06); box-shadow: 0 8px 24px rgba(200,164,100,.22); }
+    a:not(.btn-gold), button { -webkit-tap-highlight-color: transparent; }
+    .gold-rule { background: linear-gradient(90deg, transparent, rgba(200,164,100,.28), transparent); }
+    header {
+      background: rgba(9,9,11,.82) !important;
+      border-color: rgba(232,201,142,.10) !important;
+    }
+    #heroCarousel {
+      background: #111114 !important;
+      border-color: rgba(232,201,142,.18) !important;
+    }
+    #heroCarousel img { object-position: center center; }
+    .allocation-bar {
+      height: 7px; width: 100%; display: flex; overflow: hidden;
+      border-radius: 999px; background: rgba(255,255,255,.07);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.5);
+    }
+    .allocation-reward { width: 90%; background: linear-gradient(90deg,#E8C98E,#C8A464); }
+    .allocation-burn { width: 10%; background: #7F1D1D; }
+    h1, h2, h3, .font-serif-sc { text-wrap: balance; }
+    p { text-wrap: pretty; }
+
+    @media (max-width: 767px) {
+      body { font-size: 14px; }
+      .content-layer { overflow: clip; }
+      header > div {
+        padding: 10px 14px !important;
+        gap: 10px;
+      }
+      header a[href="#red-envelope"].btn-gold {
+        padding: 9px 12px !important;
+        font-size: 11px !important;
+        white-space: nowrap;
+      }
+      header .w-11.h-11 {
+        width: 36px !important; height: 36px !important;
+      }
+      header .gap-3\\.5 { gap: 9px !important; }
+      header .tracking-wide { letter-spacing: .01em; }
+      section { scroll-margin-top: 76px; }
+      section.py-20 { padding-top: 54px !important; padding-bottom: 54px !important; }
+      #narrative, #gallery, #red-envelope { padding-left: 16px !important; padding-right: 16px !important; }
+      #heroCarousel { aspect-ratio: 4 / 4.35 !important; max-height: 430px !important; }
+      #heroCarousel img { object-fit: contain; background: #101013; }
+      .animate-float { animation: none; }
+      section.relative.pt-14 {
+        padding-top: 30px !important;
+        padding-bottom: 42px !important;
+      }
+      section.relative.pt-14 > div {
+        display: flex !important;
+        flex-direction: column;
+        gap: 24px !important;
+      }
+      section.relative.pt-14 > div > div:first-child { width: 100%; }
+      section.relative.pt-14 .space-y-6 > * + * { margin-top: 17px !important; }
+      section.relative.pt-14 .inline-flex {
+        display: inline-flex;
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 10px !important;
+        letter-spacing: .025em !important;
+        padding: 6px 10px !important;
+        gap: 7px !important;
+      }
+      section.relative.pt-14 h1 {
+        font-size: clamp(38px, 10.5vw, 46px) !important;
+        line-height: 1.18 !important;
+        letter-spacing: -.045em;
+      }
+      section.relative.pt-14 h1 > span:nth-child(2) {
+        font-size: clamp(19px, 5.4vw, 23px) !important;
+        line-height: 1.45 !important;
+        margin-top: 10px !important;
+      }
+      section.relative.pt-14 p {
+        font-size: 13.5px !important;
+        line-height: 1.72 !important;
+        color: rgba(244,241,235,.76) !important;
+      }
+      section.relative.pt-14 .flex.flex-wrap.gap-4 {
+        display: grid !important;
+        grid-template-columns: 1fr;
+        gap: 10px !important;
+      }
+      section.relative.pt-14 .flex.flex-wrap.gap-4 a {
+        text-align: center;
+        padding: 13px 14px !important;
+        font-size: 13px !important;
+      }
+      section.relative.pt-14 .grid.grid-cols-3 {
+        width: 100%;
+        max-width: none;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 8px !important;
+        padding-top: 2px !important;
+      }
+      section.relative.pt-14 .grid.grid-cols-3 > div {
+        min-width: 0;
+        padding: 12px 8px !important;
+        border: 1px solid rgba(232,201,142,.12) !important;
+        border-radius: 13px;
+        background: rgba(255,255,255,.035);
+        text-align: center;
+      }
+      section.relative.pt-14 .grid.grid-cols-3 > div > div:first-child {
+        font-size: clamp(18px,5vw,22px) !important;
+        line-height: 1.15;
+        white-space: nowrap;
+      }
+      section.relative.pt-14 .grid.grid-cols-3 > div > div:nth-child(2) {
+        font-size: 9px !important;
+        line-height: 1.35;
+        white-space: nowrap;
+        letter-spacing: -.04em;
+        margin-top: 5px !important;
+      }
+      section.relative.pt-14 > div > div:last-child { width: 100%; }
+      section.relative.pt-14 .luxury-card { padding: 10px !important; }
+      section.relative.pt-14 .luxury-card > div:last-child {
+        font-size: 10px !important;
+        gap: 8px;
+      }
+      .luxury-card { border-radius: 18px !important; }
+      #narrative .text-center { margin-bottom: 24px !important; }
+      #narrative .grid { gap: 12px !important; }
+      #narrative .culture-card {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 14px 13px !important;
+        text-align: left;
+      }
+      #narrative .culture-avatar {
+        flex: 0 0 64px;
+        width: 64px !important; height: 64px !important;
+        margin: 0 !important;
+        border-radius: 15px !important;
+      }
+      #narrative .culture-card h3 {
+        font-size: 14px !important;
+        line-height: 1.45 !important;
+        margin: 0 0 5px !important;
+      }
+      #narrative .culture-card p {
+        font-size: 12px !important;
+        line-height: 1.58 !important;
+        color: rgba(244,241,235,.70);
+      }
+      #tokenomics {
+        padding-top: 52px !important;
+        padding-bottom: 52px !important;
+        background: rgba(255,255,255,.012) !important;
+        border-color: rgba(232,201,142,.10) !important;
+      }
+      #tokenomics .text-center { margin-bottom: 22px !important; }
+      #tokenomics .text-center p { font-size: 12px !important; line-height: 1.6; }
+      #tokenomics .grid {
+        grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+        gap: 10px !important;
+      }
+      #tokenomics .grid > .luxury-card {
+        padding: 17px 12px !important;
+        min-width: 0;
+      }
+      #tokenomics .grid > .luxury-card:nth-child(3) { grid-column: 1 / -1; }
+      #tokenomics .grid > .luxury-card .text-5xl {
+        font-size: 32px !important;
+        line-height: 1.1;
+        margin-bottom: 7px !important;
+      }
+      #tokenomics .grid > .luxury-card .text-lg {
+        font-size: 14px !important;
+        margin-bottom: 7px !important;
+      }
+      #tokenomics .grid > .luxury-card p {
+        font-size: 11px !important;
+        line-height: 1.55 !important;
+      }
+      #tokenomics .allocation-wrap { margin-top: 15px !important; }
+      #gallery .flex.flex-col { gap: 18px !important; }
+      #gallery h2, #red-envelope h2, #team h2 {
+        font-size: 27px !important;
+        line-height: 1.3 !important;
+      }
+      #gallery .filter-btn {
+        padding: 7px 11px !important;
+        font-size: 11px !important;
+      }
+      #galleryGrid { gap: 12px !important; }
+      #galleryGrid > div > div:last-child { padding: 12px !important; }
+      #galleryGrid .text-sm { font-size: 12px !important; }
+      #red-envelope .grid { gap: 22px !important; }
+      #red-envelope .luxury-card { padding: 16px !important; }
+      #red-envelope .luxury-card .grid { gap: 10px !important; }
+      #red-envelope input, #red-envelope select { min-height: 42px; font-size: 13px !important; }
+      #red-envelope .flex.flex-wrap.gap-3 { gap: 9px !important; }
+      #red-envelope .flex.flex-wrap.gap-3 button { min-width: 0; font-size: 12px !important; }
+      #team { padding-top: 52px !important; padding-bottom: 52px !important; }
+      #team .max-w-7xl > .space-y-20 { gap: 42px !important; }
+      #team .text-center { margin-bottom: 22px !important; }
+      #team .grid { gap: 11px !important; }
+      #team .grid > .luxury-card { padding: 17px 15px !important; }
+      #community { padding: 22px 16px !important; }
+      #community .grid { margin-top: 22px !important; gap: 10px !important; }
+      #community .grid > div { padding: 14px !important; }
+      #community .mt-8.pt-6 p { font-size: 12px !important; line-height: 1.65; }
+      #community .mt-8.pt-6 .font-serif-sc { font-size: 17px !important; }
+      footer { padding: 28px 16px !important; line-height: 1.7; }
+    }
+
+    @media (min-width: 768px) {
+      #narrative .culture-card { min-height: 100%; }
+    }
+
   </style>
 </head>
 <body class="imperial-bg min-h-screen selection:bg-amber-400/30 selection:text-amber-200">
-
-  <!-- 全站流动金粉光粒背景 -->
-  <canvas id="sparkCanvas"></canvas>
 
   <div class="content-layer">
     <!-- 顶部导航栏 -->
@@ -241,8 +501,8 @@
       </div>
 
       <div class="grid md:grid-cols-3 gap-7">
-        <div class="luxury-card rounded-2xl p-7">
-          <div class="w-[88px] h-[88px] rounded-2xl overflow-hidden border-2 border-amber-300/65 bg-[#24123b] mb-6 shadow-xl shadow-amber-500/15 flex items-center justify-center">
+        <div class="luxury-card culture-card rounded-2xl p-7">
+          <div class="culture-avatar w-[88px] h-[88px] rounded-2xl overflow-hidden border border-amber-300/25 bg-white/[0.04] mb-6 shadow-xl flex items-center justify-center">
             <img src="./sheep-mei.png" alt="美绵绵" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
             <span style="display:none;" class="text-xs text-amber-300 font-bold">sheep-mei</span>
           </div>
@@ -250,8 +510,8 @@
           <p class="text-sm text-amber-50/80 leading-relaxed">首度融合跨界潮流盲盒设计，让国风生肖破圈年轻世代。以新潮趣味审美，打造 2027 全网瞩目的加密生肖文化图腾。</p>
         </div>
 
-        <div class="luxury-card rounded-2xl p-7">
-          <div class="w-[88px] h-[88px] rounded-2xl overflow-hidden border-2 border-amber-200/80 bg-[#24123b] mb-6 shadow-xl shadow-amber-500/20 flex items-center justify-center">
+        <div class="luxury-card culture-card rounded-2xl p-7">
+          <div class="culture-avatar w-[88px] h-[88px] rounded-2xl overflow-hidden border border-amber-300/25 bg-white/[0.04] mb-6 shadow-xl flex items-center justify-center">
             <img src="./sheep-xiang.png" alt="祥绵绵" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
             <span style="display:none;" class="text-xs text-amber-300 font-bold">sheep-xiang</span>
           </div>
@@ -259,8 +519,8 @@
           <p class="text-sm text-amber-50/80 leading-relaxed">汇聚新春万家祥瑞吉兆，从赛博拜年到节日红包。顺势联动除夕春晚与新春黄金节点，让美好祝福流转于千家万户。</p>
         </div>
 
-        <div class="luxury-card rounded-2xl p-7">
-          <div class="w-[88px] h-[88px] rounded-2xl overflow-hidden border-2 border-purple-300/75 bg-[#24123b] mb-6 shadow-xl shadow-purple-500/25 flex items-center justify-center">
+        <div class="luxury-card culture-card rounded-2xl p-7">
+          <div class="culture-avatar w-[88px] h-[88px] rounded-2xl overflow-hidden border border-amber-300/25 bg-white/[0.04] mb-6 shadow-xl flex items-center justify-center">
             <img src="./sheep-shan.png" alt="善绵绵" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
             <span style="display:none;" class="text-xs text-purple-300 font-bold">sheep-shan</span>
           </div>
@@ -294,6 +554,15 @@
             <div class="text-5xl font-black text-gold mb-2">200万+</div>
             <div class="text-lg font-bold text-amber-200 mb-3">算力矿机</div>
             <p class="text-sm text-amber-50/80 leading-relaxed">持币满 200 万枚即享分红资格<br>等于拥有一台永动矿机 · 自动到账躺赚 BNB</p>
+          </div>
+          <div class="allocation-wrap max-w-3xl mx-auto mt-5">
+            <div class="flex items-center justify-between text-[11px] tracking-wide text-white/55 mb-2">
+              <span>交易税分配比例</span>
+              <span>90% 分红 · 10% 销毁</span>
+            </div>
+            <div class="allocation-bar" role="img" aria-label="90% 分红 BNB，10% 永久销毁">
+              <span class="allocation-reward"></span><span class="allocation-burn"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -461,49 +730,6 @@
   </div>
 
   <script>
-    // ==============================
-    // 0. 流动金粉粒子背景
-    // ==============================
-    (function initSparks() {
-      const c = document.getElementById('sparkCanvas');
-      const ctx = c.getContext('2d');
-      let W, H, particles = [];
-      function resize() {
-        W = c.width = window.innerWidth;
-        H = c.height = window.innerHeight;
-      }
-      window.addEventListener('resize', resize);
-      resize();
-
-      for (let i = 0; i < 45; i++) {
-        particles.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          r: Math.random() * 1.9 + 0.5,
-          vy: -(Math.random() * 0.32 + 0.1),
-          vx: (Math.random() - 0.5) * 0.18,
-          a: Math.random() * 0.6 + 0.2
-        });
-      }
-
-      function tick() {
-        ctx.clearRect(0, 0, W, H);
-        particles.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
-          if (p.x < -10) p.x = W + 10;
-          if (p.x > W + 10) p.x = -10;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(246, 224, 158, ${p.a})`;
-          ctx.fill();
-        });
-        requestAnimationFrame(tick);
-      }
-      tick();
-    })();
-
     // ==============================
     // 1. 三羊图腾 / 社区二创展示墙
     // ==============================
