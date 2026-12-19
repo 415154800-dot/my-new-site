@@ -8,114 +8,82 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-void: #0b050e;
-      --gold-champagne: #f6e09e;
-      --gold-main: #d4af37;
-      --gold-deep: #9c741f;
+      --bg-void: #09090B;
+      --gold-champagne: #E8C98E;
+      --gold-main: #C8A464;
+      --gold-deep: #927348;
+    }
+
+    html {
+      background: #09090B;
+      scroll-padding-top: 84px;
     }
 
     body {
-      background-color: var(--bg-void);
-      /* 四层纵深宫廷氛围光：暗绯红宫廷光 + 皇室紫 + 香槟金流光 */
+      background-color: #09090B;
       background-image:
-        radial-gradient(ellipse 90% 55% at 50% -12%, rgba(168, 42, 62, 0.34), transparent 65%),
-        radial-gradient(ellipse 65% 45% at 88% 22%, rgba(218, 175, 55, 0.18), transparent 60%),
-        radial-gradient(ellipse 70% 50% at 10% 60%, rgba(112, 34, 138, 0.24), transparent 65%),
-        radial-gradient(ellipse 80% 45% at 50% 105%, rgba(140, 26, 40, 0.26), transparent 60%),
-        linear-gradient(180deg, #100612 0%, #0b050e 45%, #120610 100%);
-      background-attachment: fixed;
-      color: #f6efe4;
-      font-family: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+        radial-gradient(ellipse 78% 34% at 50% -8%, rgba(127,29,29,.20), transparent 72%),
+        radial-gradient(ellipse 58% 28% at 50% 36%, rgba(200,164,100,.055), transparent 75%);
+      color: #F4F1EB;
+      font-family: 'Noto Sans SC', sans-serif;
       overflow-x: hidden;
     }
 
     .font-serif-sc { font-family: 'Noto Serif SC', Georgia, serif; }
 
-    /* 细腻磨砂胶片噪点 + 极淡暗金斜纹（消除塑料感） */
     .imperial-bg {
       position: relative;
     }
+
     .imperial-bg::before {
       content: "";
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.045;
+      opacity: .018;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
-    .imperial-bg::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        repeating-linear-gradient(
-          -45deg,
-          rgba(218, 175, 55, 0.018) 0px,
-          rgba(218, 175, 55, 0.018) 1px,
-          transparent 1px,
-          transparent 120px
-        );
-    }
 
-    /* 香槟金金属渐变字 */
     .text-gold {
-      background: linear-gradient(135deg, #fff6d6 0%, #f3c85b 42%, #c9972c 100%);
+      background: linear-gradient(112deg,#F1DDB5,#E8C98E 48%,#C8A464);
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    /* 黑金琉璃毛玻璃卡片 */
     .luxury-card {
-      background: linear-gradient(155deg, rgba(36, 16, 40, 0.64) 0%, rgba(16, 7, 20, 0.86) 100%);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(235, 195, 105, 0.24);
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.6),
-        inset 0 1px 0 rgba(255, 240, 190, 0.22),
-        inset 0 0 24px rgba(180, 50, 70, 0.06);
-      transition: transform 0.35s cubic-bezier(.22,.61,.36,1), border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-    .luxury-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(246, 224, 158, 0.58);
-      box-shadow:
-        0 26px 60px rgba(0, 0, 0, 0.7),
-        0 0 32px rgba(218, 175, 55, 0.14),
-        inset 0 1px 0 rgba(255, 244, 200, 0.35);
+      background: linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(232,201,142,.14);
+      border-radius: 16px;
+      box-shadow: 0 16px 44px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.075);
+      transition: transform .28s ease,border-color .28s ease;
     }
 
-    /* 烫金按钮 */
-    .btn-gold {
-      background: linear-gradient(135deg, #f8d97c 0%, #d4af37 52%, #a67c1e 100%);
-      color: #160926;
-      font-weight: 700;
-      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      transition: all 0.28s ease;
+    .luxury-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(232,201,142,.26);
+      box-shadow: 0 20px 48px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.10);
     }
+
+    .btn-gold {
+      background: linear-gradient(135deg,#F0DDB9,#D8B978 52%,#B99150);
+      color: #17130D;
+      font-weight: 700;
+      box-shadow: 0 5px 18px rgba(200,164,100,.16),inset 0 1px 0 rgba(255,255,255,.55);
+      transition: all .2s ease;
+    }
+
     .btn-gold:hover {
-      filter: brightness(1.08);
+      filter: brightness(1.06);
       transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(243, 200, 91, 0.5);
     }
 
     .gold-rule {
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(218, 175, 55, 0.6), transparent);
-    }
-
-    /* 动态漂浮金粉画布 */
-    #sparkCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.65;
+      background: linear-gradient(90deg,transparent,rgba(200,164,100,.28),transparent);
     }
 
     .content-layer {
@@ -124,184 +92,316 @@
     }
 
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
+      0%,100% { transform: translateY(0); }
       50% { transform: translateY(-8px); }
     }
+
     .animate-float { animation: floatSlow 5.5s ease-in-out infinite; }
 
-    /* ===== Modern obsidian / champagne visual system ===== */
-    :root {
-      --bg-void: #09090B;
-      --gold-champagne: #E8C98E;
-      --gold-main: #C8A464;
-      --gold-deep: #927348;
-      --glass-line: rgba(232, 201, 142, 0.14);
-      --glass-fill: rgba(255, 255, 255, 0.03);
-    }
-    html { background: #09090B; scroll-padding-top: 84px; }
-    body {
-      background-color: #09090B;
-      background-image:
-        radial-gradient(ellipse 78% 34% at 50% -8%, rgba(127, 29, 29, 0.20), transparent 72%),
-        radial-gradient(ellipse 58% 28% at 50% 36%, rgba(200, 164, 100, 0.055), transparent 75%);
-      background-attachment: scroll;
-      color: #F4F1EB;
-    }
-    .imperial-bg::after { display: none; }
-    .imperial-bg::before { opacity: 0.018; }
-    .text-gold {
-      background: linear-gradient(112deg, #F1DDB5 0%, #E8C98E 48%, #C8A464 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .luxury-card {
-      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(232, 201, 142, 0.14);
-      box-shadow: 0 16px 44px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.075);
-      transition: transform .28s ease, border-color .28s ease, background .28s ease;
-    }
-    .luxury-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(232,201,142,.26);
-      box-shadow: 0 20px 48px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.10);
-    }
-    .btn-gold {
-      background: linear-gradient(135deg, #F0D9AA 0%, #D8B978 48%, #B99150 100%);
-      color: #17130D;
-      box-shadow: 0 5px 18px rgba(200,164,100,.16), inset 0 1px 0 rgba(255,255,255,.55);
-      font-weight: 700;
-    }
-    .btn-gold:hover { filter: brightness(1.06); box-shadow: 0 8px 24px rgba(200,164,100,.22); }
-    a:not(.btn-gold), button { -webkit-tap-highlight-color: transparent; }
-    .gold-rule { background: linear-gradient(90deg, transparent, rgba(200,164,100,.28), transparent); }
     header {
       background: rgba(9,9,11,.82) !important;
       border-color: rgba(232,201,142,.10) !important;
     }
+
     #heroCarousel {
       background: #111114 !important;
       border-color: rgba(232,201,142,.18) !important;
     }
-    #heroCarousel img { object-position: center center; }
-    .allocation-bar {
-      height: 7px; width: 100%; display: flex; overflow: hidden;
-      border-radius: 999px; background: rgba(255,255,255,.07);
-      box-shadow: inset 0 1px 2px rgba(0,0,0,.5);
+
+    #heroCarousel .hero-slide {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: absolute;
+      inset: 0;
+      transition: opacity .7s ease;
     }
-    .allocation-reward { width: 90%; background: linear-gradient(90deg,#E8C98E,#C8A464); }
-    .allocation-burn { width: 10%; background: #7F1D1D; }
-    h1, h2, h3, .font-serif-sc { text-wrap: balance; }
-    p { text-wrap: pretty; }
+
+    .hero-immersive {
+      width: 100%;
+      border: 1px solid rgba(232,201,142,.18);
+      background: #101013;
+      box-shadow: 0 18px 48px rgba(0,0,0,.38);
+    }
+
+    .hero-caption {
+      background: linear-gradient(to top,rgba(5,5,7,.88),rgba(5,5,7,.58) 42%,transparent);
+    }
+
+    #heroDots .hero-dot {
+      height: 6px !important;
+      min-width: 6px;
+    }
+
+    .telegram-icon-btn {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      color: #E8C98E;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(232,201,142,.22);
+      border-radius: 50%;
+    }
+
+    .telegram-footer-btn {
+      margin-top: 7px;
+      padding: 8px 14px;
+      color: #E8C98E;
+      font-size: 11px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(232,201,142,.20);
+      border-radius: 999px;
+    }
+
+    .allocation-wrap { width: 100%; }
+
+    .allocation-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,.62);
+      margin-bottom: 9px;
+    }
+
+    .allocation-bar {
+      display: flex;
+      width: 100%;
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+    }
+
+    .allocation-reward {
+      width: 90%;
+      background: linear-gradient(90deg,#E8C98E,#C8A464);
+    }
+
+    .allocation-burn {
+      width: 10%;
+      background: #991B1B;
+    }
+
+    .footer-copy {
+      line-height: 1.8;
+      text-wrap: balance;
+    }
+
+    /* 春晚预期板块 */
+    .spring-gala-section {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .spring-gala-section::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      width: min(820px,92%);
+      height: 420px;
+      left: 50%;
+      top: 8%;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse,rgba(127,29,29,.12),transparent 70%);
+      filter: blur(34px);
+    }
+
+    .spring-topic-card {
+      min-height: 150px;
+      background: linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+    }
+
+    .spring-topic-index {
+      color: rgba(232,201,142,.52);
+      font-size: 9px;
+      letter-spacing: .16em;
+      white-space: nowrap;
+    }
+
+    .spring-topic-dot {
+      width: 6px;
+      height: 6px;
+      flex: 0 0 6px;
+      border-radius: 50%;
+      background: #A33A3A;
+      box-shadow: 0 0 10px rgba(163,58,58,.42);
+    }
+
+    .spring-step {
+      min-height: 174px;
+      background: linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
+    }
+
+    .spring-step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 29px;
+      height: 29px;
+      border-radius: 9px;
+      color: #E8C98E;
+      background: rgba(232,201,142,.08);
+      border: 1px solid rgba(232,201,142,.15);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .spring-step-current {
+      border-color: rgba(232,201,142,.38) !important;
+      box-shadow:
+        0 0 24px rgba(200,164,100,.09),
+        inset 0 1px 0 rgba(255,255,255,.10),
+        inset 0 0 24px rgba(127,29,29,.07);
+      background: linear-gradient(145deg,rgba(232,201,142,.075),rgba(127,29,29,.055));
+    }
+
+    .spring-step-current .spring-step-number {
+      color: #17130D;
+      background: linear-gradient(135deg,#F0DDB9,#C8A464);
+      border-color: rgba(240,221,185,.65);
+      box-shadow: 0 0 16px rgba(232,201,142,.22);
+    }
+
+    .spring-current-tag {
+      color: #E8C98E;
+      font-size: 9px;
+      white-space: nowrap;
+    }
+
+    .bg-control-group {
+      padding: 13px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(232,201,142,.16);
+    }
+
+    .bg-control-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .bg-control-row input {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .reset-bg-btn {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      font-size: 11px;
+    }
+
+    .bg-status {
+      margin-top: 8px;
+      color: rgba(232,201,142,.78);
+      font-size: 10px;
+    }
+
+    .save-hint {
+      margin: -5px 1px 0;
+      color: rgba(220,220,220,.48);
+      font-size: 9px;
+    }
+
+    .poster-preview-shell {
+      padding: 10px;
+      background: linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+      border: 1px solid rgba(232,201,142,.16);
+    }
+
+    .poster-preview-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      user-select: auto;
+      -webkit-user-select: auto;
+      touch-action: pan-y;
+    }
 
     @media (max-width: 767px) {
       body { font-size: 14px; }
       .content-layer { overflow: clip; }
+
       header > div {
         padding: 10px 14px !important;
         gap: 10px;
       }
+
+      header .w-11.h-11 {
+        width: 36px !important;
+        height: 36px !important;
+      }
+
+      header .gap-3\\.5 { gap: 9px !important; }
+
       header a[href="#red-envelope"].btn-gold {
-        padding: 9px 12px !important;
-        font-size: 11px !important;
+        padding: 8px 11px !important;
+        font-size: 10.5px !important;
         white-space: nowrap;
       }
-      header .w-11.h-11 {
-        width: 36px !important; height: 36px !important;
-      }
-      header .gap-3\\.5 { gap: 9px !important; }
-      header .tracking-wide { letter-spacing: .01em; }
+
+      .nav-actions { gap: 7px !important; }
+      .telegram-icon-btn { width: 34px; height: 34px; flex-basis: 34px; }
+
       section { scroll-margin-top: 76px; }
-      section.py-20 { padding-top: 54px !important; padding-bottom: 54px !important; }
-      #narrative, #gallery, #red-envelope { padding-left: 16px !important; padding-right: 16px !important; }
-      #heroCarousel { aspect-ratio: 4 / 4.35 !important; max-height: 430px !important; }
-      #heroCarousel img { object-fit: contain; background: #101013; }
+      section.py-20 {
+        padding-top: 54px !important;
+        padding-bottom: 54px !important;
+      }
+
+      #narrative,#gallery,#red-envelope {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+      }
+
+      #heroCarousel {
+        aspect-ratio: 4 / 4.35 !important;
+        max-height: 430px !important;
+      }
+
+      #heroCarousel .hero-slide { object-fit: cover !important; }
       .animate-float { animation: none; }
+
       section.relative.pt-14 {
         padding-top: 30px !important;
         padding-bottom: 42px !important;
       }
+
       section.relative.pt-14 > div {
         display: flex !important;
         flex-direction: column;
         gap: 24px !important;
       }
-      section.relative.pt-14 > div > div:first-child { width: 100%; }
-      section.relative.pt-14 .space-y-6 > * + * { margin-top: 17px !important; }
-      section.relative.pt-14 .inline-flex {
-        display: inline-flex;
-        max-width: 100%;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        font-size: 10px !important;
-        letter-spacing: .025em !important;
-        padding: 6px 10px !important;
-        gap: 7px !important;
-      }
+
       section.relative.pt-14 h1 {
-        font-size: clamp(38px, 10.5vw, 46px) !important;
+        font-size: clamp(38px,10.5vw,46px) !important;
         line-height: 1.18 !important;
-        letter-spacing: -.045em;
       }
-      section.relative.pt-14 h1 > span:nth-child(2) {
-        font-size: clamp(19px, 5.4vw, 23px) !important;
-        line-height: 1.45 !important;
-        margin-top: 10px !important;
-      }
+
       section.relative.pt-14 p {
         font-size: 13.5px !important;
         line-height: 1.72 !important;
-        color: rgba(244,241,235,.76) !important;
       }
+
       section.relative.pt-14 .flex.flex-wrap.gap-4 {
         display: grid !important;
         grid-template-columns: 1fr;
         gap: 10px !important;
       }
-      section.relative.pt-14 .flex.flex-wrap.gap-4 a {
-        text-align: center;
-        padding: 13px 14px !important;
-        font-size: 13px !important;
-      }
+
       section.relative.pt-14 .grid.grid-cols-3 {
-        width: 100%;
-        max-width: none;
         grid-template-columns: repeat(3,minmax(0,1fr));
         gap: 8px !important;
-        padding-top: 2px !important;
       }
-      section.relative.pt-14 .grid.grid-cols-3 > div {
-        min-width: 0;
-        padding: 12px 8px !important;
-        border: 1px solid rgba(232,201,142,.12) !important;
-        border-radius: 13px;
-        background: rgba(255,255,255,.035);
-        text-align: center;
-      }
-      section.relative.pt-14 .grid.grid-cols-3 > div > div:first-child {
-        font-size: clamp(18px,5vw,22px) !important;
-        line-height: 1.15;
-        white-space: nowrap;
-      }
-      section.relative.pt-14 .grid.grid-cols-3 > div > div:nth-child(2) {
-        font-size: 9px !important;
-        line-height: 1.35;
-        white-space: nowrap;
-        letter-spacing: -.04em;
-        margin-top: 5px !important;
-      }
-      section.relative.pt-14 > div > div:last-child { width: 100%; }
-      section.relative.pt-14 .luxury-card { padding: 10px !important; }
-      section.relative.pt-14 .luxury-card > div:last-child {
-        font-size: 10px !important;
-        gap: 8px;
-      }
-      .luxury-card { border-radius: 18px !important; }
-      #narrative .text-center { margin-bottom: 24px !important; }
+
       #narrative .grid { gap: 12px !important; }
+
       #narrative .culture-card {
         display: flex;
         align-items: center;
@@ -309,1005 +409,971 @@
         padding: 14px 13px !important;
         text-align: left;
       }
+
       #narrative .culture-avatar {
         flex: 0 0 64px;
-        width: 64px !important; height: 64px !important;
+        width: 64px !important;
+        height: 64px !important;
         margin: 0 !important;
-        border-radius: 15px !important;
       }
-      #narrative .culture-card h3 {
-        font-size: 14px !important;
-        line-height: 1.45 !important;
-        margin: 0 0 5px !important;
-      }
-      #narrative .culture-card p {
-        font-size: 12px !important;
-        line-height: 1.58 !important;
-        color: rgba(244,241,235,.70);
-      }
-      #tokenomics {
-        padding-top: 52px !important;
-        padding-bottom: 52px !important;
-        background: rgba(255,255,255,.012) !important;
-        border-color: rgba(232,201,142,.10) !important;
-      }
-      #tokenomics .text-center { margin-bottom: 22px !important; }
-      #tokenomics .text-center p { font-size: 12px !important; line-height: 1.6; }
+
       #tokenomics .grid {
         grid-template-columns: repeat(2,minmax(0,1fr)) !important;
         gap: 10px !important;
       }
-      #tokenomics .grid > .luxury-card {
-        padding: 17px 12px !important;
-        min-width: 0;
+
+      #tokenomics .grid > .luxury-card:nth-child(3) {
+        grid-column: 1 / -1;
       }
-      #tokenomics .grid > .luxury-card:nth-child(3) { grid-column: 1 / -1; }
-      #tokenomics .grid > .luxury-card .text-5xl {
-        font-size: 32px !important;
-        line-height: 1.1;
-        margin-bottom: 7px !important;
-      }
-      #tokenomics .grid > .luxury-card .text-lg {
-        font-size: 14px !important;
-        margin-bottom: 7px !important;
-      }
-      #tokenomics .grid > .luxury-card p {
-        font-size: 11px !important;
-        line-height: 1.55 !important;
-      }
-      #tokenomics .allocation-wrap { margin-top: 15px !important; }
-      #gallery .flex.flex-col { gap: 18px !important; }
-      #gallery h2, #red-envelope h2, #team h2 {
-        font-size: 27px !important;
-        line-height: 1.3 !important;
-      }
-      #gallery .filter-btn {
-        padding: 7px 11px !important;
-        font-size: 11px !important;
-      }
+
       #galleryGrid { gap: 12px !important; }
-      #galleryGrid > div > div:last-child { padding: 12px !important; }
-      #galleryGrid .text-sm { font-size: 12px !important; }
+
+      #spring-gala {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+      }
+
+      #spring-gala .spring-gala-subhead {
+        align-items: flex-end;
+      }
+
+      #spring-gala .spring-gala-subhead h3 {
+        font-size: 18px !important;
+        line-height: 1.35;
+      }
+
+      #spring-gala .spring-topic-grid {
+        gap: 9px !important;
+      }
+
+      #spring-gala .spring-topic-card {
+        min-height: 166px;
+        padding: 13px !important;
+      }
+
+      #spring-gala .spring-topic-card h4 {
+        font-size: 12px !important;
+        overflow-wrap: anywhere;
+      }
+
+      #spring-gala .spring-topic-card p {
+        font-size: 11px !important;
+        line-height: 1.58;
+      }
+
+      #spring-gala .spring-timeline {
+        grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+        gap: 9px !important;
+      }
+
+      #spring-gala .spring-step {
+        min-height: 158px;
+        padding: 13px !important;
+      }
+
+      #spring-gala .spring-step p {
+        font-size: 11px !important;
+        line-height: 1.58;
+      }
+
       #red-envelope .grid { gap: 22px !important; }
       #red-envelope .luxury-card { padding: 16px !important; }
-      #red-envelope .luxury-card .grid { gap: 10px !important; }
-      #red-envelope input, #red-envelope select { min-height: 42px; font-size: 13px !important; }
-      #red-envelope .flex.flex-wrap.gap-3 { gap: 9px !important; }
-      #red-envelope .flex.flex-wrap.gap-3 button { min-width: 0; font-size: 12px !important; }
-      #team { padding-top: 52px !important; padding-bottom: 52px !important; }
-      #team .max-w-7xl > .space-y-20 { gap: 42px !important; }
-      #team .text-center { margin-bottom: 22px !important; }
-      #team .grid { gap: 11px !important; }
-      #team .grid > .luxury-card { padding: 17px 15px !important; }
-      #community { padding: 22px 16px !important; }
-      #community .grid { margin-top: 22px !important; gap: 10px !important; }
-      #community .grid > div { padding: 14px !important; }
-      #community .mt-8.pt-6 p { font-size: 12px !important; line-height: 1.65; }
-      #community .mt-8.pt-6 .font-serif-sc { font-size: 17px !important; }
-      footer { padding: 28px 16px !important; line-height: 1.7; }
-    }
 
-    @media (min-width: 768px) {
-      #narrative .culture-card { min-height: 100%; }
-    }
-
-
-    /* ===== Final mobile polish: edge-to-edge hero, aligned allocation, Telegram ===== */
-    .luxury-card {
-      box-shadow: 0 16px 44px rgba(0,0,0,.26),
-                  inset 0 1px 0 rgba(255,255,255,.08);
-      border-color: rgba(232,201,142,.13);
-    }
-    .btn-gold {
-      background:
-        linear-gradient(118deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 34%),
-        linear-gradient(135deg, #F0DDB9 0%, #D8B978 50%, #B99150 100%);
-    }
-    .telegram-icon-btn {
-      width: 36px; height: 36px; flex: 0 0 36px;
-      color: #E8C98E;
-      background: rgba(255,255,255,.045);
-      border: 1px solid rgba(232,201,142,.22);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 4px 14px rgba(0,0,0,.18);
-      transition: background .2s ease, border-color .2s ease, transform .2s ease;
-    }
-    .telegram-icon-btn:hover, .telegram-footer-btn:hover {
-      background: rgba(232,201,142,.10);
-      border-color: rgba(232,201,142,.38);
-    }
-    .telegram-footer-btn {
-      margin-top: 7px; padding: 8px 14px;
-      color: #E8C98E; font-size: 11px; font-weight: 600;
-      letter-spacing: .025em;
-      background: rgba(255,255,255,.035);
-      border: 1px solid rgba(232,201,142,.20);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
-      transition: background .2s ease, border-color .2s ease;
-    }
-    .hero-immersive {
-      width: 100%;
-      border: 1px solid rgba(232,201,142,.18);
-      background: #101013;
-      box-shadow: 0 18px 48px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.08);
-    }
-    #heroCarousel {
-      width: 100%; height: 100%;
-      border: 0 !important; border-radius: 0 !important;
-      background: transparent !important;
-    }
-    #heroCarousel .hero-slide {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      border: 0; border-radius: 0;
-    }
-    .hero-caption {
-      background: linear-gradient(to top, rgba(5,5,7,.88) 0%, rgba(5,5,7,.58) 42%, transparent 100%);
-    }
-    #heroDots .hero-dot {
-      height: 6px !important; min-width: 6px;
-      box-shadow: 0 0 10px rgba(232,201,142,.14);
-    }
-    .allocation-wrap { width: 100%; max-width: none; }
-    .allocation-labels {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 8px; width: 100%; white-space: nowrap;
-      font-size: 12px; line-height: 1.3; color: rgba(255,255,255,.62);
-      margin-bottom: 9px; letter-spacing: 0;
-    }
-    .allocation-labels > span { white-space: nowrap; }
-    .allocation-labels > span:last-child { text-align: right; }
-    .allocation-bar {
-      display: flex; width: 100%; height: 8px; overflow: hidden;
-      border-radius: 999px; background: rgba(255,255,255,.07);
-      box-shadow: inset 0 1px 2px rgba(0,0,0,.5);
-    }
-    .allocation-reward {
-      width: 90%; flex: 0 0 90%;
-      background: linear-gradient(90deg,#E8C98E 0%,#C8A464 100%);
-      box-shadow: 0 0 10px rgba(232,201,142,.28);
-    }
-    .allocation-burn { width: 10%; flex: 0 0 10%; background: #991B1B; }
-    .footer-copy { line-height: 1.8; text-wrap: balance; }
-    #tokenomics .grid > .luxury-card {
-      display: flex; flex-direction: column; align-items: center;
-    }
-    #tokenomics .grid > .luxury-card p {
-      min-height: 3.2em;
-      display: flex; flex-direction: column; justify-content: center;
-      text-wrap: balance;
-    }
-    .text-gold { font-variant-numeric: tabular-nums; }
-
-    @media (max-width: 767px) {
-      .nav-actions { gap: 7px !important; flex: 0 0 auto; }
-      .telegram-icon-btn { width: 34px; height: 34px; flex-basis: 34px; }
-      header a[href="#red-envelope"].btn-gold {
-        padding: 8px 11px !important;
-        font-size: 10.5px !important;
-      }
-      .hero-immersive {
-        border-radius: 20px !important;
-        overflow: hidden;
-      }
-      #heroCarousel {
-        aspect-ratio: 4 / 4.35 !important;
-        max-height: 430px !important;
-      }
-      #heroCarousel .hero-slide { object-fit: cover !important; }
-      .hero-caption { padding: 54px 13px 13px !important; }
-      .hero-caption > div:first-child { font-size: 10px !important; gap: 8px !important; }
-      #heroDots { margin-top: 10px !important; }
-      #tokenomics .grid { align-items: stretch; }
-      #tokenomics .grid > .luxury-card { min-height: 154px; }
-      #tokenomics .grid > .luxury-card p {
-        min-height: 52px;
-        font-size: 10.5px !important;
-        line-height: 1.5 !important;
-        word-break: keep-all;
-      }
-      .allocation-labels { font-size: 12px !important; gap: 6px !important; }
-      footer .footer-copy { max-width: 340px; margin-inline: auto; }
-    }
-
-
-    /* ===== Unified champagne glass finish ===== */
-    .luxury-card, .poster-preview-shell, .bg-control-group,
-    .glass-button, .telegram-icon-btn, .telegram-footer-btn {
-      border: 1px solid rgba(232, 201, 142, 0.16) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0,0,0,.20);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
-    }
-    .luxury-card, .poster-preview-shell { border-radius: 16px !important; }
-    .glass-button {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 42px; padding: 10px 14px;
-      border-radius: 12px !important;
-      color: #E8C98E;
-      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
-      font-weight: 600; line-height: 1.25;
-      transition: transform .16s ease, background .2s ease, border-color .2s ease;
-      cursor: pointer;
-    }
-    .glass-button:hover { background: rgba(232,201,142,.085); }
-    .glass-button:active, .btn-gold:active, .telegram-icon-btn:active,
-    .telegram-footer-btn:active { transform: scale(.98); }
-    .btn-gold {
-      border: 1px solid rgba(232,201,142,.28);
-      background:
-        linear-gradient(118deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 38%),
-        linear-gradient(135deg, #F0DDB9 0%, #D8B978 52%, #B99150 100%);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.42), 0 5px 16px rgba(200,164,100,.13);
-      transition: transform .16s ease, filter .2s ease, box-shadow .2s ease;
-    }
-    .btn-gold:hover { filter: brightness(1.035); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 7px 20px rgba(200,164,100,.17); }
-    .bg-control-group {
-      padding: 13px; border-radius: 16px;
-      background: rgba(255,255,255,.025);
-    }
-    .bg-control-row { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .bg-control-row input { min-width: 0; flex: 1 1 auto; }
-    .reset-bg-btn { flex: 0 0 auto; white-space: nowrap; font-size: 11px; }
-    .bg-status {
-      margin: 8px 0 0; color: rgba(232,201,142,.78);
-      font-size: 10px; line-height: 1.4;
-    }
-    .save-hint {
-      margin: -5px 1px 0; color: rgba(220,220,220,.48);
-      font-size: 9px; line-height: 1.5; letter-spacing: .01em;
-    }
-    .poster-preview-shell {
-      padding: 10px !important;
-      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
-    }
-    .poster-preview-image {
-      display: block; width: 100%; height: auto;
-      border: 1px solid rgba(232,201,142,.16);
-      border-radius: 12px !important;
-      -webkit-touch-callout: default;
-      user-select: auto; -webkit-user-select: auto;
-      touch-action: pan-y;
-    }
-    @media (max-width: 767px) {
       .bg-control-group { padding: 12px !important; }
       .bg-control-row { gap: 7px !important; }
-      .reset-bg-btn { padding: 9px 10px !important; font-size: 10px !important; }
+      .reset-bg-btn { padding: 9px 10px !important; }
       .poster-preview-shell { padding: 9px !important; }
-      #red-envelope .flex.flex-wrap.gap-3 button { border-radius: 12px !important; }
-      .save-hint { font-size: 9px !important; }
+
+      #team .grid { gap: 11px !important; }
+      #community { padding: 22px 16px !important; }
+      footer { padding: 28px 16px !important; }
     }
 
+    @media (min-width: 768px) and (max-width: 1023px) {
+      #spring-gala .spring-timeline {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+    }
   </style>
 </head>
+
 <body class="imperial-bg min-h-screen selection:bg-amber-400/30 selection:text-amber-200">
+<div class="content-layer">
 
-  <div class="content-layer">
-    <!-- 顶部导航栏 -->
-    <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#0b050e]/75 border-b border-amber-400/20">
-      <div class="max-w-7xl mx-auto px-5 py-3 flex items-center justify-between">
-        <a href="#" class="flex items-center gap-3.5 group">
-          <div class="w-11 h-11 rounded-full overflow-hidden border border-amber-300/70 bg-[#1a0b30] shadow-lg shadow-amber-500/20 transition group-hover:scale-105">
-            <img src="./logo.png" alt="$三羊 Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div style="display:none;" class="w-full h-full items-center justify-center text-amber-300 font-black text-xs">三羊</div>
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#0b050e]/75 border-b border-amber-400/20">
+    <div class="max-w-7xl mx-auto px-5 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="w-11 h-11 rounded-full overflow-hidden border border-amber-300/70 bg-[#1a0b30] shadow-lg">
+          <img src="./logo.png" alt="$三羊 Logo" class="w-full h-full object-cover"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div style="display:none;" class="w-full h-full items-center justify-center text-amber-300 font-black text-xs">三羊</div>
+        </div>
+        <div>
+          <div class="font-bold tracking-wide text-amber-100 leading-none text-base">
+            $三羊 <span class="text-xs text-amber-400/85 font-normal">($SANYANG)</span>
           </div>
-          <div>
-            <div class="font-bold tracking-wide text-amber-100 leading-none text-base">
-              $三羊 <span class="text-xs text-amber-400/85 font-normal">($SANYANG)</span>
-            </div>
-            <div class="text-[10px] tracking-[0.22em] text-amber-200/65 mt-1">2027 丁未火羊年</div>
-          </div>
+          <div class="text-[10px] tracking-[0.22em] text-amber-200/65 mt-1">2027 丁未火羊年</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm text-amber-50/80">
+        <a href="#narrative" class="hover:text-amber-300 transition">文化内核</a>
+        <a href="#spring-gala" class="hover:text-amber-300 transition">春晚预期</a>
+        <a href="#tokenomics" class="hover:text-amber-300 transition">硬核机制</a>
+        <a href="#gallery" class="hover:text-amber-300 transition">二创展示墙</a>
+        <a href="#red-envelope" class="hover:text-amber-300 transition">春联红包海报</a>
+        <a href="#team" class="hover:text-amber-300 transition">发起团队</a>
+        <a href="#community" class="hover:text-amber-300 transition">社区自治</a>
+      </nav>
+
+      <div class="nav-actions flex items-center gap-2">
+        <a href="https://t.me/sanyang2027" target="_blank" rel="noopener noreferrer"
+           aria-label="加入 Telegram 社区" title="Telegram 社区"
+           class="telegram-icon-btn inline-flex items-center justify-center">
+          <svg viewBox="0 0 24 24" class="w-[17px] h-[17px]" fill="currentColor">
+            <path d="M21.7 4.35 18.6 19c-.23 1.03-.84 1.28-1.7.8l-4.7-3.46-2.27 2.18c-.25.25-.46.46-.94.46l.34-4.78 8.7-7.86c.38-.34-.08-.53-.59-.19L6.69 13.1 2.1 11.67c-1-.31-1.02-1 .21-1.49L20.25 3.2c.83-.3 1.56.2 1.45 1.15Z"/>
+          </svg>
         </a>
+        <a href="#red-envelope" class="btn-gold px-5 py-2 rounded-full text-xs sm:text-sm">生成新春海报</a>
+      </div>
+    </div>
+  </header>
 
-        <nav class="hidden md:flex items-center gap-7 text-sm text-amber-50/80">
-          <a href="#narrative" class="hover:text-amber-300 transition">文化内核</a>
-          <a href="#tokenomics" class="hover:text-amber-300 transition">硬核机制</a>
-          <a href="#gallery" class="hover:text-amber-300 transition">二创展示墙</a>
-          <a href="#red-envelope" class="hover:text-amber-300 transition">春联红包海报</a>
-          <a href="#team" class="hover:text-amber-300 transition">发起团队</a>
-          <a href="#community" class="hover:text-amber-300 transition">社区自治</a>
-        </nav>
+  <!-- HERO 首屏 -->
+  <section class="relative pt-14 pb-20 md:pt-20 md:pb-28">
+    <div class="max-w-7xl mx-auto px-5 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 text-amber-200 text-xs tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+          2027 丁未火羊年 · 微博热搜已点火 · 距除夕春晚约 50 天
+        </div>
 
-        <div class="nav-actions flex items-center gap-2">
-          <a href="https://t.me/sanyang2027" target="_blank" rel="noopener noreferrer"
-             aria-label="加入 Telegram 社区" title="Telegram 社区"
-             class="telegram-icon-btn inline-flex items-center justify-center rounded-full"
-             >
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="w-[17px] h-[17px]" fill="currentColor">
-              <path d="M21.7 4.35 18.6 19c-.23 1.03-.84 1.28-1.7.8l-4.7-3.46-2.27 2.18c-.25.25-.46.46-.94.46l.34-4.78 8.7-7.86c.38-.34-.08-.53-.59-.19L6.69 13.1 2.1 11.67c-1-.31-1.02-1 .21-1.49L20.25 3.2c.83-.3 1.56.2 1.45 1.15Z"/>
-            </svg>
-          </a>
-          <a href="#red-envelope" class="btn-gold px-5 py-2 rounded-full text-xs sm:text-sm">
-            生成新春海报
-          </a>
+        <h1 class="font-serif-sc text-5xl sm:text-6xl lg:text-7xl font-black leading-tight tracking-tight">
+          <span class="text-gold block">三羊开泰</span>
+          <span class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white/95 block mt-3">
+            把祝福加密，把幸运上链
+          </span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-amber-50/80 max-w-xl leading-relaxed">
+          单羊只是碎片，三羊聚首才是开泰；2027 春晚官宣三羊吉祥物，微博热搜持续发酵，提前卡位春晚最大情绪预期。美祥护体，善羊守秘——汇聚东方生肖文化与潮玩科技美学，打造 2027 丁未火羊年最具传播力的链上春节符号。
+        </p>
+
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#red-envelope" class="btn-gold px-7 py-3.5 rounded-xl text-sm sm:text-base">生成「我羊你啊」春联红包</a>
+          <a href="#gallery" class="px-7 py-3.5 rounded-xl text-sm sm:text-base border border-amber-300/45 text-amber-100 hover:bg-amber-400/10 transition">浏览三羊二创展示墙</a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-6 max-w-lg">
+          <div class="border-l-2 border-amber-400/70 pl-3.5">
+            <div class="text-2xl sm:text-3xl font-black text-gold">90%</div>
+            <div class="text-xs text-amber-100/70 mt-0.5">交易税实时分红 BNB</div>
+          </div>
+          <div class="border-l-2 border-amber-400/70 pl-3.5">
+            <div class="text-2xl sm:text-3xl font-black text-gold">10%</div>
+            <div class="text-xs text-amber-100/70 mt-0.5">永久黑洞销毁通缩</div>
+          </div>
+          <div class="border-l-2 border-amber-400/70 pl-3.5">
+            <div class="text-2xl sm:text-3xl font-black text-gold">200万+</div>
+            <div class="text-xs text-amber-100/70 mt-0.5">持币即享矿机分红</div>
+          </div>
         </div>
       </div>
-    </header>
 
-    <!-- HERO 首屏 -->
-    <section class="relative pt-14 pb-20 md:pt-20 md:pb-28">
-      <div class="max-w-7xl mx-auto px-5 grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 text-amber-200 text-xs tracking-wider">
-            <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
-            2027 丁未火羊年 · BNB CHAIN 隐私季 · FAIR LAUNCH ON FLAP
-          </div>
-
-          <h1 class="font-serif-sc text-5xl sm:text-6xl lg:text-7xl font-black leading-tight tracking-tight">
-            <span class="text-gold block">三羊开泰</span>
-            <span class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white/95 block mt-3">
-              把祝福加密，把幸运上链
-            </span>
-          </h1>
-
-          <p class="text-base sm:text-lg text-amber-50/80 max-w-xl leading-relaxed">
-            单羊只是碎片，三羊聚首，才是开泰。美祥护体，善羊守秘——汇聚东方生肖文化与潮玩科技美学，打造 2027 丁未火羊年最具传播力的链上春节符号。
-          </p>
-
-          <div class="flex flex-wrap gap-4 pt-2">
-            <a href="#red-envelope" class="btn-gold px-7 py-3.5 rounded-xl text-sm sm:text-base">
-              生成「我羊你啊」春联红包
-            </a>
-            <a href="#gallery" class="px-7 py-3.5 rounded-xl text-sm sm:text-base border border-amber-300/45 text-amber-100 hover:bg-amber-400/10 transition">
-              浏览三羊二创展示墙
-            </a>
-          </div>
-
-          <div class="grid grid-cols-3 gap-4 pt-6 max-w-lg">
-            <div class="border-l-2 border-amber-400/70 pl-3.5">
-              <div class="text-2xl sm:text-3xl font-black text-gold">90%</div>
-              <div class="text-xs text-amber-100/70 mt-0.5">交易税实时分红 BNB</div>
-            </div>
-            <div class="border-l-2 border-amber-400/70 pl-3.5">
-              <div class="text-2xl sm:text-3xl font-black text-gold">10%</div>
-              <div class="text-xs text-amber-100/70 mt-0.5">永久黑洞销毁通缩</div>
-            </div>
-            <div class="border-l-2 border-amber-400/70 pl-3.5">
-              <div class="text-2xl sm:text-3xl font-black text-gold">200万+</div>
-              <div class="text-xs text-amber-100/70 mt-0.5">持币即享矿机分红</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 右侧主视觉：6 张图自动轮询播放 -->
-        <div class="lg:col-span-6">
-          <div class="hero-immersive relative rounded-[24px] overflow-hidden animate-float">
-            <div id="heroCarousel" class="aspect-[9/10] max-h-[560px] mx-auto relative overflow-hidden">
-              <img id="heroSlideA" src="./sheep-hero.jpg" alt="三羊轮播图" class="hero-slide absolute inset-0 w-full h-full object-cover block transition-opacity duration-700 opacity-100">
-              <img id="heroSlideB" src="" alt="三羊轮播图" class="hero-slide absolute inset-0 w-full h-full object-cover block transition-opacity duration-700 opacity-0">
-              <div class="hero-caption absolute inset-x-0 bottom-0 z-10 px-4 pt-16 pb-4">
-                <div class="flex items-center justify-between gap-3 text-[11px] tracking-wide text-white/85">
-                  <span>2027 丁未阴火 · 不燃暴烈之火</span>
-                  <span class="font-semibold text-[#E8C98E] whitespace-nowrap">只照长明之灯</span>
-                </div>
-                <div id="heroDots" class="flex justify-center gap-2 mt-3"></div>
+      <!-- 首屏六图轮播 -->
+      <div class="lg:col-span-6">
+        <div class="hero-immersive relative rounded-[24px] overflow-hidden animate-float">
+          <div id="heroCarousel" class="aspect-[9/10] max-h-[560px] mx-auto relative overflow-hidden">
+            <img id="heroSlideA" src="./sheep-hero.jpg" alt="三羊轮播图"
+                 class="hero-slide opacity-100">
+            <img id="heroSlideB" src="" alt="三羊轮播图"
+                 class="hero-slide opacity-0">
+            <div class="hero-caption absolute inset-x-0 bottom-0 z-10 px-4 pt-16 pb-4">
+              <div class="flex items-center justify-between gap-3 text-[11px] tracking-wide text-white/85">
+                <span>2027 丁未阴火 · 不燃暴烈之火</span>
+                <span class="font-semibold text-[#E8C98E]">只照长明之灯</span>
               </div>
+              <div id="heroDots" class="flex justify-center gap-2 mt-3"></div>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <div class="gold-rule max-w-6xl mx-auto"></div>
+  <div class="gold-rule max-w-6xl mx-auto"></div>
 
-    <!-- 三大文化内核 -->
-    <section id="narrative" class="py-20 max-w-7xl mx-auto px-5">
+  <!-- 三大文化内核 -->
+  <section id="narrative" class="py-20 max-w-7xl mx-auto px-5">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="text-xs tracking-[0.28em] text-amber-400 uppercase mb-2">Cultural Pillars</div>
+      <h2 class="font-serif-sc text-3xl sm:text-4xl font-bold text-gold">三大文化内核</h2>
+      <p class="text-amber-100/70 mt-3 text-sm sm:text-base">融合东方生肖吉兆与赛博科技美学，打造 2027 岁首极具传播力的文化图腾</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-7">
+      <div class="luxury-card culture-card rounded-2xl p-7">
+        <div class="culture-avatar w-[88px] h-[88px] rounded-2xl overflow-hidden border border-amber-300/25 bg-white/[0.04] mb-6 shadow-xl">
+          <img src="./sheep-mei.png" alt="美绵绵" class="w-full h-full object-cover">
+        </div>
+        <h3 class="text-xl font-bold text-amber-200 mb-2.5">美 ｜ 潮玩审美 · 视觉重塑</h3>
+        <p class="text-sm text-amber-50/80 leading-relaxed">首度融合跨界潮流盲盒设计，让国风生肖破圈年轻世代。以新潮趣味审美，打造 2027 全网瞩目的加密生肖文化图腾。</p>
+      </div>
+
+      <div class="luxury-card culture-card rounded-2xl p-7">
+        <div class="culture-avatar w-[88px] h-[88px] rounded-2xl overflow-hidden border border-amber-300/25 bg-white/[0.04] mb-6 shadow-xl">
+          <img src="./sheep-xiang.png" alt="祥绵绵" class="w-full h-full object-cover">
+        </div>
+        <h3 class="text-xl font-bold text-amber-200 mb-2.5">祥 ｜ 绵绵吉祥 · 喜气洋洋</h3>
+        <p class="text-sm text-amber-50/80 leading-relaxed">汇聚新春万家祥瑞吉兆，从赛博拜年到节日红包。顺势联动除夕春晚与新春黄金节点，让美好祝福流转于千家万户。</p>
+      </div>
+
+      <div class="luxury-card culture-card rounded-2xl p-7">
+        <div class="culture-avatar w-[88px] h-[88px] rounded-2xl overflow-hidden border border-amber-300/25 bg-white/[0.04] mb-6 shadow-xl">
+          <img src="./sheep-shan.png" alt="善绵绵" class="w-full h-full object-cover">
+        </div>
+        <h3 class="text-xl font-bold text-amber-200 mb-2.5">善 ｜ 隐私向善 · 科技守护</h3>
+        <p class="text-sm text-amber-50/80 leading-relaxed">致敬 BNB Chain 隐私季，倡导“向善即守护”。用隐私与纯粹科技保护链上温情，让每一份祝福免受噪音侵扰。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 微博热搜 × 2027 春晚预期 -->
+  <section id="spring-gala" class="spring-gala-section py-20 max-w-7xl mx-auto px-5">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-amber-300/20 bg-amber-300/[0.06] text-[10px] tracking-[0.22em] text-amber-200/85 uppercase mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-rose-400 shadow-[0_0_10px_rgba(248,113,113,.75)]"></span>
+        Weibo Hot Topics · 2027 Spring Festival Gala
+      </div>
+      <h2 class="font-serif-sc text-3xl sm:text-4xl font-bold text-gold">微博热搜 × 2027 春晚预期</h2>
+      <p class="text-amber-100/70 mt-3 text-sm sm:text-base leading-relaxed">
+        从话题点火到除夕直播，三羊文化符号与新春情绪持续共振。
+      </p>
+    </div>
+
+    <!-- 微博热门话题矩阵 -->
+    <div class="spring-gala-subhead flex items-end justify-between gap-4 mb-4">
+      <div>
+        <div class="text-[10px] tracking-[0.24em] text-amber-400/75 uppercase mb-1">Trending Topics</div>
+        <h3 class="font-serif-sc text-xl sm:text-2xl font-bold text-amber-100">微博热门话题矩阵</h3>
+      </div>
+      <span class="text-[10px] text-white/40 whitespace-nowrap">话题 · 吉祥物 · 文化梗</span>
+    </div>
+
+    <div class="spring-topic-grid grid grid-cols-2 gap-3">
+      <article class="luxury-card spring-topic-card rounded-2xl p-4">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="spring-topic-index">TOPIC 01</span>
+          <span class="spring-topic-dot"></span>
+        </div>
+        <h4 class="text-sm sm:text-base font-bold text-[#E8C98E] leading-snug">#羊年春晚官宣#</h4>
+        <p class="text-xs text-amber-50/70 leading-relaxed mt-2">官方主题“绵绵吉祥，喜气洋洋”，三只吉祥物“美绵绵、祥绵绵、善绵绵”亮相。</p>
+      </article>
+
+      <article class="luxury-card spring-topic-card rounded-2xl p-4">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="spring-topic-index">TOPIC 02</span>
+          <span class="spring-topic-dot"></span>
+        </div>
+        <h4 class="text-sm sm:text-base font-bold text-[#E8C98E] leading-snug">#三羊开泰#</h4>
+        <p class="text-xs text-amber-50/70 leading-relaxed mt-2">主标识“绵绵吉祥纹”三只羊角环环相接，呼应三羊开泰的传统吉祥寓意。</p>
+      </article>
+
+      <article class="luxury-card spring-topic-card rounded-2xl p-4">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="spring-topic-index">TOPIC 03</span>
+          <span class="spring-topic-dot"></span>
+        </div>
+        <h4 class="text-sm sm:text-base font-bold text-[#E8C98E] leading-snug">#羊年春晚主题3个字含声旁羊#</h4>
+        <p class="text-xs text-amber-50/70 leading-relaxed mt-2">网友热议文字梗与谐音梗，传统生肖文化借助社交讨论持续破圈。</p>
+      </article>
+
+      <article class="luxury-card spring-topic-card rounded-2xl p-4">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="spring-topic-index">TOPIC 04</span>
+          <span class="spring-topic-dot"></span>
+        </div>
+        <h4 class="text-sm sm:text-base font-bold text-[#E8C98E] leading-snug">#绵绵吉祥喜气洋洋#</h4>
+        <p class="text-xs text-amber-50/70 leading-relaxed mt-2">官方直发主题词条，自带除夕拜年语境与节日祝福传播属性。</p>
+      </article>
+    </div>
+
+    <!-- 未来 50 天春晚连续催化时间轴 -->
+    <div class="spring-gala-subhead flex items-end justify-between gap-4 mt-12 mb-4">
+      <div>
+        <div class="text-[10px] tracking-[0.24em] text-amber-400/75 uppercase mb-1">Countdown · Four Milestones</div>
+        <h3 class="font-serif-sc text-xl sm:text-2xl font-bold text-amber-100">未来 50 天春晚连续催化时间轴</h3>
+      </div>
+      <span class="text-[10px] text-white/40 whitespace-nowrap">从现在走向除夕</span>
+    </div>
+
+    <div class="spring-timeline grid grid-cols-4 gap-3">
+      <article class="luxury-card spring-step spring-step-current rounded-2xl p-4">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="spring-step-number">01</span>
+          <span class="spring-current-tag">当前阶段</span>
+        </div>
+        <h4 class="text-sm font-bold text-[#F0D9AA] mb-2">话题点火</h4>
+        <p class="text-xs text-amber-50/70 leading-relaxed">官宣与吉祥物亮相，微博热搜率先验证流量。</p>
+      </article>
+
+      <article class="luxury-card spring-step rounded-2xl p-4">
+        <div class="spring-step-number mb-3">02</div>
+        <h4 class="text-sm font-bold text-amber-100 mb-2">联排路透</h4>
+        <p class="text-xs text-amber-50/70 leading-relaxed">多次全流程带妆彩排，明星与节目路透持续刷屏。</p>
+      </article>
+
+      <article class="luxury-card spring-step rounded-2xl p-4">
+        <div class="spring-step-number mb-3">03</div>
+        <h4 class="text-sm font-bold text-amber-100 mb-2">节目单官宣</h4>
+        <p class="text-xs text-amber-50/70 leading-relaxed">全网预测与讨论达到小高潮，再次引爆“三羊开泰”。</p>
+      </article>
+
+      <article class="luxury-card spring-step rounded-2xl p-4">
+        <div class="spring-step-number mb-3">04</div>
+        <h4 class="text-sm font-bold text-amber-100 mb-2">除夕夜直播</h4>
+        <p class="text-xs text-amber-50/70 leading-relaxed">全国流量核爆点，拜年梗、红包封面与春晚情绪全面共振。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 硬核机制 -->
+  <section id="tokenomics" class="py-20 bg-[#120612]/65 border-y border-amber-400/15">
+    <div class="max-w-7xl mx-auto px-5">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <div class="text-xs tracking-[0.28em] text-amber-400 uppercase mb-2">Cultural Pillars</div>
-        <h2 class="font-serif-sc text-3xl sm:text-4xl font-bold text-gold">三大文化内核</h2>
-        <p class="text-amber-100/70 mt-3 text-sm sm:text-base">融合东方生肖吉兆与赛博科技美学，打造 2027 岁首极具传播力的文化图腾</p>
+        <div class="text-xs tracking-[0.28em] text-amber-400 uppercase mb-2">Tokenomics</div>
+        <h2 class="font-serif-sc text-3xl sm:text-4xl font-bold text-gold">硬核机制 · 持币生息</h2>
+        <p class="text-amber-200/85 mt-3 text-sm sm:text-base">买 3% ｜ 卖 4% 交易税透明分配 · 实时分红 BNB 自动到账</p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-7">
-        <div class="luxury-card culture-card rounded-2xl p-7">
-          <div class="culture-avatar w-[88px] h-[88px] rounded-2xl overflow-hidden border border-amber-300/25 bg-white/[0.04] mb-6 shadow-xl flex items-center justify-center">
-            <img src="./sheep-mei.png" alt="美绵绵" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <span style="display:none;" class="text-xs text-amber-300 font-bold">sheep-mei</span>
-          </div>
-          <h3 class="text-xl font-bold text-amber-200 mb-2.5">美 ｜ 潮玩审美 · 视觉重塑</h3>
-          <p class="text-sm text-amber-50/80 leading-relaxed">首度融合跨界潮流盲盒设计，让国风生肖破圈年轻世代。以新潮趣味审美，打造 2027 全网瞩目的加密生肖文化图腾。</p>
+        <div class="luxury-card rounded-2xl p-9 text-center">
+          <div class="text-5xl font-black text-gold mb-2">90%</div>
+          <div class="text-lg font-bold text-amber-200 mb-3">分红 BNB</div>
+          <p class="text-sm text-amber-50/80 leading-relaxed">交易税 90% 自动回流持币地址<br>实时到账 · 无需质押 · 有交易就有收益</p>
         </div>
 
-        <div class="luxury-card culture-card rounded-2xl p-7">
-          <div class="culture-avatar w-[88px] h-[88px] rounded-2xl overflow-hidden border border-amber-300/25 bg-white/[0.04] mb-6 shadow-xl flex items-center justify-center">
-            <img src="./sheep-xiang.png" alt="祥绵绵" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <span style="display:none;" class="text-xs text-amber-300 font-bold">sheep-xiang</span>
-          </div>
-          <h3 class="text-xl font-bold text-amber-200 mb-2.5">祥 ｜ 绵绵吉祥 · 喜气洋洋</h3>
-          <p class="text-sm text-amber-50/80 leading-relaxed">汇聚新春万家祥瑞吉兆，从赛博拜年到节日红包。顺势联动除夕春晚与新春黄金节点，让美好祝福流转于千家万户。</p>
+        <div class="luxury-card rounded-2xl p-9 text-center">
+          <div class="text-5xl font-black text-gold mb-2">10%</div>
+          <div class="text-lg font-bold text-amber-200 mb-3">直接销毁</div>
+          <p class="text-sm text-amber-50/80 leading-relaxed">交易税 10% 永久打入黑洞销毁<br>越烧越稀缺 · 持续筑牢底池价值</p>
         </div>
 
-        <div class="luxury-card culture-card rounded-2xl p-7">
-          <div class="culture-avatar w-[88px] h-[88px] rounded-2xl overflow-hidden border border-amber-300/25 bg-white/[0.04] mb-6 shadow-xl flex items-center justify-center">
-            <img src="./sheep-shan.png" alt="善绵绵" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <span style="display:none;" class="text-xs text-purple-300 font-bold">sheep-shan</span>
-          </div>
-          <h3 class="text-xl font-bold text-amber-200 mb-2.5">善 ｜ 隐私向善 · 科技守护</h3>
-          <p class="text-sm text-amber-50/80 leading-relaxed">致敬 BNB Chain 隐私季，倡导“向善即守护”。用隐私与纯粹科技保护链上温情，让每一份祝福免受噪音侵扰。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 硬核机制 -->
-    <section id="tokenomics" class="py-20 bg-[#120612]/65 border-y border-amber-400/15">
-      <div class="max-w-7xl mx-auto px-5">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <div class="text-xs tracking-[0.28em] text-amber-400 uppercase mb-2">Tokenomics</div>
-          <h2 class="font-serif-sc text-3xl sm:text-4xl font-bold text-gold">硬核机制 · 持币生息</h2>
-          <p class="text-amber-200/85 mt-3 text-sm sm:text-base">买 3% ｜ 卖 4% 交易税透明分配 · 实时分红 BNB 自动到账</p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-7">
-          <div class="luxury-card rounded-2xl p-9 text-center">
-            <div class="text-5xl font-black text-gold mb-2">90%</div>
-            <div class="text-lg font-bold text-amber-200 mb-3">分红 BNB</div>
-            <p class="text-sm text-amber-50/80 leading-relaxed">交易税 90% 自动回流持币地址<br>实时到账 · 无需质押 · 有交易就有收益</p>
-          </div>
-          <div class="luxury-card rounded-2xl p-9 text-center">
-            <div class="text-5xl font-black text-gold mb-2">10%</div>
-            <div class="text-lg font-bold text-amber-200 mb-3">直接销毁</div>
-            <p class="text-sm text-amber-50/80 leading-relaxed">交易税 10% 永久打入黑洞销毁<br>越烧越稀缺 · 持续筑牢底池价值</p>
-          </div>
-          <div class="luxury-card rounded-2xl p-9 text-center">
-            <div class="text-5xl font-black text-gold mb-2">200万+</div>
-            <div class="text-lg font-bold text-amber-200 mb-3">算力矿机</div>
-            <p class="text-sm text-amber-50/80 leading-relaxed">持币满 200 万枚即享分红资格<br>等于拥有一台永动矿机 · 自动到账躺赚 BNB</p>
-          </div>
-        </div>
-        <div class="allocation-wrap w-full mt-5">
-          <div class="allocation-labels">
-            <span>交易税分配比例</span>
-            <span>90% 分红 · 10% 销毁</span>
-          </div>
-          <div class="allocation-bar" role="img" aria-label="90% 分红 BNB，10% 永久销毁">
-            <span class="allocation-reward"></span><span class="allocation-burn"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 三羊图腾 · 社区二创展示墙 -->
-    <section id="gallery" class="py-20 max-w-7xl mx-auto px-5">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-        <div>
-          <div class="text-xs tracking-[0.28em] text-amber-400 uppercase mb-2">Totem & Community Gallery</div>
-          <h2 class="font-serif-sc text-3xl sm:text-4xl font-bold text-gold">三羊图腾 · 社区二创展示墙</h2>
-          <p class="text-sm text-amber-50/80 mt-2">官方视觉资产与社区共创精选，点击任意作品可全屏放大欣赏细节</p>
-        </div>
-
-        <div class="flex flex-wrap gap-2 text-xs">
-          <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full border border-amber-300 bg-amber-400/20 text-amber-100 transition">全部作品</button>
-          <button type="button" data-filter="brand" class="filter-btn px-4 py-2 rounded-full border border-amber-400/25 bg-white/5 text-amber-100/80 hover:border-amber-300/50 transition">品牌图腾</button>
-          <button type="button" data-filter="poster" class="filter-btn px-4 py-2 rounded-full border border-amber-400/25 bg-white/5 text-amber-100/80 hover:border-amber-300/50 transition">官方海报</button>
-          <button type="button" data-filter="ugc" class="filter-btn px-4 py-2 rounded-full border border-amber-400/25 bg-white/5 text-amber-100/80 hover:border-amber-300/50 transition">社区二创</button>
+        <div class="luxury-card rounded-2xl p-9 text-center">
+          <div class="text-5xl font-black text-gold mb-2">200万+</div>
+          <div class="text-lg font-bold text-amber-200 mb-3">算力矿机</div>
+          <p class="text-sm text-amber-50/80 leading-relaxed">持币满 200 万枚即享分红资格<br>等于拥有一台永动矿机 · 自动到账躺赚 BNB</p>
         </div>
       </div>
 
-      <div id="galleryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-      <div class="mt-10 luxury-card rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="text-sm text-amber-50/85">
-          <span class="text-amber-300 font-bold">人人都是创作者：</span>
-          制作表情包、红包封面或新春二创海报，带话题 <code class="text-amber-200">#三羊开泰</code> 发布至 X 即可入选官方展示墙
+      <div class="allocation-wrap mt-5">
+        <div class="allocation-labels">
+          <span>交易税分配比例</span>
+          <span>90% 分红 · 10% 销毁</span>
         </div>
-        <a href="#red-envelope" class="btn-gold px-5 py-2.5 rounded-xl text-xs whitespace-nowrap">
-          去生成我的春联红包
-        </a>
-      </div>
-    </section>
-
-    <div class="gold-rule max-w-6xl mx-auto"></div>
-
-    <!-- 中国红高端春联红包海报生成器 -->
-    <section id="red-envelope" class="py-20 max-w-7xl mx-auto px-5">
-      <div class="grid lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-5 space-y-6">
-          <div>
-            <div class="text-xs tracking-[0.28em] text-amber-400 uppercase mb-2">Premium Poster Generator</div>
-            <h2 class="font-serif-sc text-3xl sm:text-4xl font-bold text-gold mb-3">「我羊你啊」春联红包海报</h2>
-            <p class="text-sm text-amber-50/80 leading-relaxed">
-              以喜庆中国红烫金三羊底图为基础，自动合成奢华双金边框、专属春联与隐藏暗纹口令。一键导出 9:10 高清 PNG，直接发群、发朋友圈或推特裂变。
-            </p>
-          </div>
-
-          <div class="luxury-card rounded-2xl p-6 space-y-4">
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <label class="text-xs text-amber-200/85">选择新春春联模板</label>
-                <button id="randomCoupletBtn" type="button" class="text-xs text-amber-300 hover:underline">随机换一副</button>
-              </div>
-              <select id="coupletSelect" class="w-full rounded-xl bg-[#120714] border border-amber-400/35 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-300">
-                <option value="0">横批：三羊开泰（美祥护体 / 善羊守秘）</option>
-                <option value="1">横批：我羊你啊（聚是一团丁未火 / 散是链上满天星）</option>
-                <option value="2">横批：绵绵吉祥（加密祝福无痕迹 / 实时分红福满仓）</option>
-              </select>
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs text-amber-200/85 mb-1.5">隐藏暗号口令</label>
-                <input id="codewordInput" type="text" value="三羊开泰" maxlength="12"
-                  class="w-full rounded-xl bg-[#120714] border border-amber-400/35 px-4 py-2.5 text-sm text-amber-200 focus:outline-none focus:border-amber-300">
-              </div>
-              <div>
-                <label class="block text-xs text-amber-200/85 mb-1.5">你的署名 / 昵称</label>
-                <input id="senderInput" type="text" value="丁未持币建设者" maxlength="14"
-                  class="w-full rounded-xl bg-[#120714] border border-amber-400/35 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-300">
-              </div>
-            </div>
-
-            <div class="bg-control-group">
-              <label class="block text-xs text-amber-200/85 mb-1.5">自定义底图（默认自动加载 red-envelope-bg.jpg）</label>
-              <div class="bg-control-row">
-                <input id="bgUpload" type="file" accept="image/*"
-                  class="w-full text-xs text-amber-100/80 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-400/20 file:text-amber-200 hover:file:bg-amber-400/30 cursor-pointer">
-                <button id="resetBgBtn" type="button" class="glass-button reset-bg-btn">恢复默认底图</button>
-              </div>
-              <p id="bgStatus" class="bg-status" aria-live="polite" hidden>已选自定义底图</p>
-            </div>
-
-            <div class="flex flex-wrap gap-3 pt-1">
-              <button id="renderPosterBtn" type="button" class="btn-gold flex-1 py-3 rounded-xl text-sm">刷新生成海报</button>
-              <button id="downloadPosterBtn" type="button" class="glass-button flex-1 py-3 rounded-xl text-sm">下载高清 PNG / 保存到相册</button>
-            </div>
-            <p class="save-hint">iPhone 点击保存后选“存储图像”，或长按下方海报直接存入相册</p>
-            <p id="eggHint" class="text-xs text-amber-300/90"></p>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 flex justify-center">
-          <div class="poster-preview-shell luxury-card rounded-[28px] p-4 max-w-md w-full">
-            <canvas id="posterCanvas" width="900" height="1000" class="hidden" aria-hidden="true"></canvas>
-            <img id="posterPreview" src="" alt="三羊新春春联红包海报，可长按保存到相册"
-                 class="poster-preview-image w-full h-auto rounded-2xl" draggable="false">
-          </div>
+        <div class="allocation-bar">
+          <span class="allocation-reward"></span>
+          <span class="allocation-burn"></span>
         </div>
       </div>
-    </section>
-
-    <!-- 发起团队 & 社区自治 -->
-    <section id="team" class="py-20 bg-[#120612]/65 border-t border-amber-400/15">
-      <div class="max-w-7xl mx-auto px-5 space-y-20">
-        <div>
-          <div class="text-center max-w-2xl mx-auto mb-12">
-            <div class="text-xs tracking-[0.28em] text-amber-400 uppercase mb-2">Builder Profile</div>
-            <h2 class="font-serif-sc text-3xl sm:text-4xl font-bold text-gold">懂内容，懂流量，更懂中文梗</h2>
-            <p class="text-amber-100/70 mt-3 text-sm">发起团队核心履历与背景公示</p>
-          </div>
-          <div class="grid md:grid-cols-3 gap-6">
-            <div class="luxury-card rounded-2xl p-7">
-              <div class="text-amber-300 font-bold mb-2">01 ｜ 内容运营老兵</div>
-              <p class="text-sm text-amber-50/80 leading-relaxed">长期操盘中文圈文化梗与节日选题，拒绝粗制滥造，用做内容的标准打磨每一个传播符号。</p>
-            </div>
-            <div class="luxury-card rounded-2xl p-7">
-              <div class="text-amber-300 font-bold mb-2">02 ｜ 跨平台破圈视角</div>
-              <p class="text-sm text-amber-50/80 leading-relaxed">深度熟悉小红书、抖音、微博节日流量逻辑，具备链外拉新与全网话题制造能力。</p>
-            </div>
-            <div class="luxury-card rounded-2xl p-7">
-              <div class="text-amber-300 font-bold mb-2">03 ｜ BSC 链上实操</div>
-              <p class="text-sm text-amber-50/80 leading-relaxed">2026 下半年深入链上生态，亲历并参与「善绵绵」「我羊你啊」等项目早期讨论。</p>
-            </div>
-          </div>
-        </div>
-
-        <div id="community" class="luxury-card rounded-3xl p-8 md:p-12 text-center">
-          <div class="text-xs tracking-[0.28em] text-amber-400 uppercase mb-2">Community Governance</div>
-          <h2 class="font-serif-sc text-3xl sm:text-4xl font-bold text-gold">共创共建，三羊同行</h2>
-          <p class="text-amber-50/85 mt-3 text-sm sm:text-base">凝聚每一份热爱，让社区决定未来</p>
-
-          <div class="grid md:grid-cols-3 gap-6 mt-8 text-left">
-            <div class="rounded-2xl bg-white/[0.03] border border-amber-400/20 p-5">
-              <div class="text-amber-200 font-bold mb-1.5">01 ｜ 持币共决 · 同频共振</div>
-              <p class="text-xs text-amber-50/75 leading-relaxed">社区活动、联动方向与后续规划，由全体持币者共同提案、公开投票决定。</p>
-            </div>
-            <div class="rounded-2xl bg-white/[0.03] border border-amber-400/20 p-5">
-              <div class="text-amber-200 font-bold mb-1.5">02 ｜ 人人都是创作者</div>
-              <p class="text-xs text-amber-50/75 leading-relaxed">从表情包、新春红包封面到短视频二创，把你的创意变成全网传播的东方文化流量。</p>
-            </div>
-            <div class="rounded-2xl bg-white/[0.03] border border-amber-400/20 p-5">
-              <div class="text-amber-200 font-bold mb-1.5">03 ｜ 共识即护城河</div>
-              <p class="text-xs text-amber-50/75 leading-relaxed">告别短期浮躁与盲目跟风，用稳健的长期建设，陪彼此走完整个 2027 丁未火羊年。</p>
-            </div>
-          </div>
-
-          <div class="mt-8 pt-6 border-t border-amber-400/20 space-y-1.5">
-            <p class="text-sm text-amber-200/90">一个人走得快，一群羊走得远。聚是一团丁未火，散是链上满天星。</p>
-            <p class="font-serif-sc text-lg sm:text-xl font-bold text-gold">2027，不做随波逐流的羊，只做自己的王。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 页脚 -->
-    <footer class="py-10 border-t border-amber-400/20 text-center text-xs text-amber-100/65 space-y-2">
-      <div class="text-amber-200 font-semibold tracking-wider">FAIR LAUNCH ON FLAP · 绵绵吉祥 · 链上洋洋</div>
-      <div class="footer-copy">2027 丁未年春 · $三羊 ($SANYANG)<br>转发春联红包图 + @好友对暗号接福</div>
-      <a href="https://t.me/sanyang2027" target="_blank" rel="noopener noreferrer"
-         class="telegram-footer-btn inline-flex items-center justify-center gap-2 rounded-full">
-        <svg viewBox="0 0 24 24" aria-hidden="true" class="w-4 h-4" fill="currentColor">
-          <path d="M21.7 4.35 18.6 19c-.23 1.03-.84 1.28-1.7.8l-4.7-3.46-2.27 2.18c-.25.25-.46.46-.94.46l.34-4.78 8.7-7.86c.38-.34-.08-.53-.59-.19L6.69 13.1 2.1 11.67c-1-.31-1.02-1 .21-1.49L20.25 3.2c.83-.3 1.56.2 1.45 1.15Z"/>
-        </svg>
-        加入 Telegram 社区
-      </a>
-    </footer>
-  </div>
-
-  <!-- 高清大图预览弹窗 (Lightbox) -->
-  <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/88 backdrop-blur-md p-4">
-    <button id="closeLightbox" type="button" class="absolute top-5 right-6 text-amber-200 hover:text-white text-4xl leading-none">×</button>
-    <div class="max-w-4xl w-full text-center">
-      <img id="lightboxImg" src="" alt="预览大图" class="max-h-[82vh] mx-auto rounded-2xl border border-amber-400/45 shadow-2xl object-contain">
-      <div id="lightboxCaption" class="mt-3 text-sm text-amber-200 font-medium"></div>
     </div>
-  </div>
+  </section>
 
-  <script>
-    // ==============================
-    // 1. 三羊图腾 / 社区二创展示墙
-    // ==============================
-    const galleryItems = [
-      { src: './sheep-hero.jpg', title: '三羊聚首 · 新春宫廷主视觉', tag: '品牌图腾', cat: 'brand' },
-      { src: './logo.png', title: '$三羊 圆形烫金官方徽章', tag: '品牌图腾', cat: 'brand' },
-      { src: './red-envelope-bg.jpg', title: '绛红紫绒 · 红包海报典藏底图', tag: '官方海报', cat: 'poster' },
-      { src: './sheep-mei.png', title: '美绵绵 · 潮玩审美独立头像', tag: '社区二创', cat: 'ugc' },
-      { src: './sheep-xiang.png', title: '祥绵绵 · 绵绵吉祥独立头像', tag: '社区二创', cat: 'ugc' },
-      { src: './sheep-shan.png', title: '善绵绵 · 隐私向善独立头像', tag: '社区二创', cat: 'ugc' }
-    ];
+  <!-- 三羊图腾 · 社区二创展示墙 -->
+  <section id="gallery" class="py-20 max-w-7xl mx-auto px-5">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <div class="text-xs tracking-[0.28em] text-amber-400 uppercase mb-2">Totem & Community Gallery</div>
+        <h2 class="font-serif-sc text-3xl sm:text-4xl font-bold text-gold">三羊图腾 · 社区二创展示墙</h2>
+        <p class="text-sm text-amber-50/80 mt-2">官方视觉资产与社区共创精选，点击任意作品可全屏放大欣赏细节</p>
+      </div>
 
-    function renderGallery(filter = 'all') {
-      const grid = document.getElementById('galleryGrid');
-      const list = filter === 'all' ? galleryItems : galleryItems.filter(i => i.cat === filter);
-      grid.innerHTML = list.map(item => `
-        <div class="luxury-card rounded-2xl overflow-hidden group cursor-pointer" onclick="openLightbox('${item.src}', '${item.title}')">
-          <div class="relative aspect-square bg-[#14081a] overflow-hidden flex items-center justify-center">
-            <img src="${item.src}" alt="${item.title}"
-              class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div style="display:none;" class="flex-col items-center justify-center text-center p-6">
-              <div class="text-amber-300 font-bold text-sm mb-1">${item.tag}</div>
-              <div class="text-xs text-amber-100/70">放入 <code class="text-amber-200">${item.src.replace('./','')}</code><br>即可自动显示</div>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full border border-amber-300 bg-amber-400/20 text-amber-100">全部作品</button>
+        <button type="button" data-filter="brand" class="filter-btn px-4 py-2 rounded-full border border-amber-400/25 bg-white/5 text-amber-100/80">品牌图腾</button>
+        <button type="button" data-filter="poster" class="filter-btn px-4 py-2 rounded-full border border-amber-400/25 bg-white/5 text-amber-100/80">官方海报</button>
+        <button type="button" data-filter="ugc" class="filter-btn px-4 py-2 rounded-full border border-amber-400/25 bg-white/5 text-amber-100/80">社区二创</button>
+      </div>
+    </div>
+
+    <div id="galleryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <div class="mt-10 luxury-card rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-sm text-amber-50/85">
+        <span class="text-amber-300 font-bold">人人都是创作者：</span>
+        制作表情包、红包封面或新春二创海报，带话题 #三羊开泰 发布至 X 即可入选官方展示墙
+      </div>
+      <a href="#red-envelope" class="btn-gold px-5 py-2.5 rounded-xl text-xs">去生成我的春联红包</a>
+    </div>
+  </section>
+
+  <div class="gold-rule max-w-6xl mx-auto"></div>
+
+  <!-- 中国红高端春联红包海报生成器 -->
+  <section id="red-envelope" class="py-20 max-w-7xl mx-auto px-5">
+    <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <div class="text-xs tracking-[0.28em] text-amber-400 uppercase mb-2">Premium Poster Generator</div>
+          <h2 class="font-serif-sc text-3xl sm:text-4xl font-bold text-gold mb-3">「我羊你啊」春联红包海报</h2>
+          <p class="text-sm text-amber-50/80 leading-relaxed">
+            以喜庆中国红烫金三羊底图为基础，自动合成奢华双金边框、专属春联与隐藏暗纹口令。一键导出 9:10 高清 PNG，直接发群、发朋友圈或推特裂变。
+          </p>
+        </div>
+
+        <div class="luxury-card rounded-2xl p-6 space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs text-amber-200/85">选择新春春联模板</label>
+              <button id="randomCoupletBtn" type="button" class="text-xs text-amber-300 hover:underline">随机换一副</button>
             </div>
-            <div class="absolute top-3 left-3 text-[11px] px-2.5 py-1 rounded-full bg-black/60 backdrop-blur border border-amber-300/40 text-amber-200">
-              ${item.tag}
+            <select id="coupletSelect" class="w-full rounded-xl bg-[#120714] border border-amber-400/35 px-4 py-2.5 text-sm text-white">
+              <option value="0">横批：三羊开泰（美祥护体 / 善羊守秘）</option>
+              <option value="1">横批：我羊你啊（聚是一团丁未火 / 散是链上满天星）</option>
+              <option value="2">横批：绵绵吉祥（加密祝福无痕迹 / 实时分红福满仓）</option>
+            </select>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-amber-200/85 mb-1.5">隐藏暗号口令</label>
+              <input id="codewordInput" type="text" value="三羊开泰" maxlength="12"
+                class="w-full rounded-xl bg-[#120714] border border-amber-400/35 px-4 py-2.5 text-sm text-amber-200">
+            </div>
+            <div>
+              <label class="block text-xs text-amber-200/85 mb-1.5">你的署名 / 昵称</label>
+              <input id="senderInput" type="text" value="丁未持币建设者" maxlength="14"
+                class="w-full rounded-xl bg-[#120714] border border-amber-400/35 px-4 py-2.5 text-sm text-white">
             </div>
           </div>
-          <div class="p-4 flex items-center justify-between">
-            <div class="text-sm font-semibold text-amber-100 truncate pr-2">${item.title}</div>
-            <span class="text-xs text-amber-300/85 whitespace-nowrap">放大 →</span>
+
+          <div class="bg-control-group">
+            <label class="block text-xs text-amber-200/85 mb-1.5">自定义底图（默认自动加载 red-envelope-bg.jpg）</label>
+            <div class="bg-control-row">
+              <input id="bgUpload" type="file" accept="image/*"
+                class="w-full text-xs text-amber-100/80">
+              <button id="resetBgBtn" type="button" class="glass-button reset-bg-btn">恢复默认底图</button>
+            </div>
+            <p id="bgStatus" class="bg-status" aria-live="polite" hidden>已选自定义底图</p>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button id="renderPosterBtn" type="button" class="btn-gold flex-1 py-3 rounded-xl text-sm">刷新生成海报</button>
+            <button id="downloadPosterBtn" type="button" class="glass-button flex-1 py-3 rounded-xl text-sm">下载高清 PNG / 保存到相册</button>
+          </div>
+          <p class="save-hint">iPhone 点击保存后选“存储图像”，或长按下方海报直接存入相册</p>
+          <p id="eggHint" class="text-xs text-amber-300/90"></p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 flex justify-center">
+        <div class="poster-preview-shell luxury-card rounded-[28px] p-4 max-w-md w-full">
+          <canvas id="posterCanvas" width="900" height="1000" class="hidden"></canvas>
+          <img id="posterPreview" src="" alt="三羊新春春联红包海报，可长按保存到相册"
+               class="poster-preview-image w-full h-auto" draggable="false">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 发起团队 & 社区自治 -->
+  <section id="team" class="py-20 bg-[#120612]/65 border-t border-amber-400/15">
+    <div class="max-w-7xl mx-auto px-5 space-y-20">
+      <div>
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <div class="text-xs tracking-[0.28em] text-amber-400 uppercase mb-2">Builder Profile</div>
+          <h2 class="font-serif-sc text-3xl sm:text-4xl font-bold text-gold">懂内容，懂流量，更懂中文梗</h2>
+          <p class="text-amber-100/70 mt-3 text-sm">发起团队核心履历与背景公示</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="luxury-card rounded-2xl p-7">
+            <div class="text-amber-300 font-bold mb-2">01 ｜ 内容运营老兵</div>
+            <p class="text-sm text-amber-50/80 leading-relaxed">长期操盘中文圈文化梗与节日选题，拒绝粗制滥造，用做内容的标准打磨每一个传播符号。</p>
+          </div>
+          <div class="luxury-card rounded-2xl p-7">
+            <div class="text-amber-300 font-bold mb-2">02 ｜ 跨平台破圈视角</div>
+            <p class="text-sm text-amber-50/80 leading-relaxed">深度熟悉小红书、抖音、微博节日流量逻辑，具备链外拉新与全网话题制造能力。</p>
+          </div>
+          <div class="luxury-card rounded-2xl p-7">
+            <div class="text-amber-300 font-bold mb-2">03 ｜ BSC 链上实操</div>
+            <p class="text-sm text-amber-50/80 leading-relaxed">2026 下半年深入链上生态，亲历并参与「善绵绵」「我羊你啊」等项目早期讨论。</p>
           </div>
         </div>
-      `).join('');
+      </div>
+
+      <div id="community" class="luxury-card rounded-3xl p-8 md:p-12 text-center">
+        <div class="text-xs tracking-[0.28em] text-amber-400 uppercase mb-2">Community Governance</div>
+        <h2 class="font-serif-sc text-3xl sm:text-4xl font-bold text-gold">共创共建，三羊同行</h2>
+        <p class="text-amber-50/85 mt-3 text-sm sm:text-base">凝聚每一份热爱，让社区决定未来</p>
+
+        <div class="grid md:grid-cols-3 gap-6 mt-8 text-left">
+          <div class="rounded-2xl bg-white/[0.03] border border-amber-400/20 p-5">
+            <div class="text-amber-200 font-bold mb-1.5">01 ｜ 持币共决 · 同频共振</div>
+            <p class="text-xs text-amber-50/75 leading-relaxed">社区活动、联动方向与后续规划，由全体持币者共同提案、公开投票决定。</p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-amber-400/20 p-5">
+            <div class="text-amber-200 font-bold mb-1.5">02 ｜ 人人都是创作者</div>
+            <p class="text-xs text-amber-50/75 leading-relaxed">从表情包、新春红包封面到短视频二创，把你的创意变成全网传播的东方文化流量。</p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-amber-400/20 p-5">
+            <div class="text-amber-200 font-bold mb-1.5">03 ｜ 共识即护城河</div>
+            <p class="text-xs text-amber-50/75 leading-relaxed">告别短期浮躁与盲目跟风，用稳健的长期建设，陪彼此走完整个 2027 丁未火羊年。</p>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-amber-400/20 space-y-1.5">
+          <p class="text-sm text-amber-200/90">一个人走得快，一群羊走得远。聚是一团丁未火，散是链上满天星。</p>
+          <p class="font-serif-sc text-lg sm:text-xl font-bold text-gold">2027，不做随波逐流的羊，只做自己的王。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="py-10 border-t border-amber-400/20 text-center text-xs text-amber-100/65 space-y-2">
+    <div class="text-amber-200 font-semibold tracking-wider">FAIR LAUNCH ON FLAP · 绵绵吉祥 · 链上洋洋</div>
+    <div class="footer-copy">2027 丁未年春 · $三羊 ($SANYANG)<br>转发春联红包图 + @好友对暗号接福</div>
+    <a href="https://t.me/sanyang2027" target="_blank" rel="noopener noreferrer"
+       class="telegram-footer-btn inline-flex items-center justify-center gap-2">
+      <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor">
+        <path d="M21.7 4.35 18.6 19c-.23 1.03-.84 1.28-1.7.8l-4.7-3.46-2.27 2.18c-.25.25-.46.46-.94.46l.34-4.78 8.7-7.86c.38-.34-.08-.53-.59-.19L6.69 13.1 2.1 11.67c-1-.31-1.02-1 .21-1.49L20.25 3.2c.83-.3 1.56.2 1.45 1.15Z"/>
+      </svg>
+      加入 Telegram 社区
+    </a>
+  </footer>
+</div>
+
+<!-- 高清大图预览弹窗 -->
+<div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/88 backdrop-blur-md p-4">
+  <button id="closeLightbox" type="button" class="absolute top-5 right-6 text-amber-200 hover:text-white text-4xl">×</button>
+  <div class="max-w-4xl w-full text-center">
+    <img id="lightboxImg" src="" alt="预览大图" class="max-h-[82vh] mx-auto rounded-2xl border border-amber-400/45 shadow-2xl object-contain">
+    <div id="lightboxCaption" class="mt-3 text-sm text-amber-200 font-medium"></div>
+  </div>
+</div>
+
+<script>
+  // ==============================
+  // 1. 三羊图腾 / 社区二创展示墙
+  // ==============================
+  const galleryItems = [
+    { src: './sheep-hero.jpg', title: '三羊聚首 · 新春宫廷主视觉', tag: '品牌图腾', cat: 'brand' },
+    { src: './logo.png', title: '$三羊 圆形烫金官方徽章', tag: '品牌图腾', cat: 'brand' },
+    { src: './red-envelope-bg.jpg', title: '绛红紫绒 · 红包海报典藏底图', tag: '官方海报', cat: 'poster' },
+    { src: './sheep-mei.png', title: '美绵绵 · 潮玩审美独立头像', tag: '社区二创', cat: 'ugc' },
+    { src: './sheep-xiang.png', title: '祥绵绵 · 绵绵吉祥独立头像', tag: '社区二创', cat: 'ugc' },
+    { src: './sheep-shan.png', title: '善绵绵 · 隐私向善独立头像', tag: '社区二创', cat: 'ugc' }
+  ];
+
+  function renderGallery(filter = 'all') {
+    const grid = document.getElementById('galleryGrid');
+    const list = filter === 'all' ? galleryItems : galleryItems.filter(i => i.cat === filter);
+
+    grid.innerHTML = list.map(item => `
+      <div class="luxury-card rounded-2xl overflow-hidden group cursor-pointer"
+           onclick="openLightbox('${item.src}', '${item.title}')">
+        <div class="relative aspect-square bg-[#14081a] overflow-hidden">
+          <img src="${item.src}" alt="${item.title}"
+               class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div style="display:none;" class="flex-col items-center justify-center text-center p-6">
+            <div class="text-amber-300 font-bold text-sm mb-1">${item.tag}</div>
+            <div class="text-xs text-amber-100/70">放入 ${item.src.replace('./','')} 即可显示</div>
+          </div>
+          <div class="absolute top-3 left-3 text-[11px] px-2.5 py-1 rounded-full bg-black/60 border border-amber-300/40 text-amber-200">
+            ${item.tag}
+          </div>
+        </div>
+        <div class="p-4 flex items-center justify-between">
+          <div class="text-sm font-semibold text-amber-100 truncate pr-2">${item.title}</div>
+          <span class="text-xs text-amber-300/85 whitespace-nowrap">放大 →</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.className = 'filter-btn px-4 py-2 rounded-full border border-amber-400/25 bg-white/5 text-amber-100/80';
+      });
+      btn.className = 'filter-btn px-4 py-2 rounded-full border border-amber-300 bg-amber-400/20 text-amber-100';
+      renderGallery(btn.dataset.filter);
+    });
+  });
+
+  // ==============================
+  // 2. Lightbox
+  // ==============================
+  function openLightbox(src, title) {
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightboxCaption').textContent = title;
+    lb.classList.remove('hidden');
+    lb.classList.add('flex');
+  }
+
+  function closeLightbox() {
+    const lb = document.getElementById('lightbox');
+    lb.classList.add('hidden');
+    lb.classList.remove('flex');
+  }
+
+  document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
+  document.getElementById('lightbox').addEventListener('click', e => {
+    if (e.target.id === 'lightbox') closeLightbox();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  // ==============================
+  // 3. 首屏六图自动轮播
+  // ==============================
+  (function initHeroCarousel() {
+    const slides = galleryItems.map(item => item.src);
+    const imgA = document.getElementById('heroSlideA');
+    const imgB = document.getElementById('heroSlideB');
+    const dotsWrap = document.getElementById('heroDots');
+    const box = document.getElementById('heroCarousel');
+
+    if (!imgA || !imgB || !dotsWrap) return;
+
+    let current = 0;
+    let showingA = true;
+    let timer = null;
+
+    dotsWrap.innerHTML = slides.map((_,i) =>
+      `<button type="button" aria-label="第${i+1}张" class="hero-dot h-2 rounded-full transition-all ${i===0?'w-5 bg-amber-300':'w-2 bg-white/45'}"></button>`
+    ).join('');
+
+    const dots = dotsWrap.querySelectorAll('.hero-dot');
+
+    function showSlide(index) {
+      current = (index + slides.length) % slides.length;
+
+      const incoming = showingA ? imgB : imgA;
+      const outgoing = showingA ? imgA : imgB;
+
+      incoming.src = slides[current];
+      incoming.classList.remove('opacity-0');
+      incoming.classList.add('opacity-100');
+
+      outgoing.classList.remove('opacity-100');
+      outgoing.classList.add('opacity-0');
+
+      showingA = !showingA;
+
+      dots.forEach((d,i) => {
+        d.className = `hero-dot h-2 rounded-full transition-all ${i===current?'w-5 bg-amber-300':'w-2 bg-white/45'}`;
+      });
     }
 
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.className = 'filter-btn px-4 py-2 rounded-full border border-amber-400/25 bg-white/5 text-amber-100/80 hover:border-amber-300/50 transition';
-        });
-        btn.className = 'filter-btn px-4 py-2 rounded-full border border-amber-300 bg-amber-400/20 text-amber-100 transition';
-        renderGallery(btn.dataset.filter);
+    function start() {
+      timer = setInterval(() => showSlide(current+1),3200);
+    }
+
+    function stop() {
+      clearInterval(timer);
+    }
+
+    dots.forEach((d,i) => {
+      d.addEventListener('click',() => {
+        stop();
+        showSlide(i);
+        start();
       });
     });
 
-    function openLightbox(src, title) {
-      const lb = document.getElementById('lightbox');
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightboxCaption').textContent = title;
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-    }
+    box.addEventListener('mouseenter',stop);
+    box.addEventListener('mouseleave',start);
 
-    function closeLightbox() {
-      const lb = document.getElementById('lightbox');
-      lb.classList.add('hidden');
-      lb.classList.remove('flex');
-    }
+    start();
+  })();
 
-    document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
-    document.getElementById('lightbox').addEventListener('click', (e) => {
-      if (e.target.id === 'lightbox') closeLightbox();
+  // ==============================
+  // 4. 春联红包 Canvas 生成器
+  // ==============================
+  const couplets = [
+    { top:'三羊开泰', right:'美祥护体财源广', left:'善羊守秘福运长' },
+    { top:'我羊你啊', right:'聚是一团丁未火', left:'散是链上满天星' },
+    { top:'绵绵吉祥', right:'加密祝福无痕迹', left:'实时分红福满仓' }
+  ];
+
+  const easterEggs = {
+    '三羊开泰':'解锁彩蛋：单羊只是碎片，三羊聚首，才是开泰！',
+    '丁未大吉':'解锁彩蛋：2027 丁未阴火，不燃暴烈之火，只照长明之灯。',
+    '隐私向善':'解锁彩蛋：只留真话不留痕，善羊守护每一份链上温情。',
+    '我羊你啊':'解锁彩蛋：聚是一团丁未火，转发这张春联红包接福！'
+  };
+
+  let defaultBgImg = null;
+  let activeBgImg = null;
+  let bgLoadVersion = 0;
+
+  function loadBgImage(src) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
-    });
+  }
 
-    // ==============================
-    // 2. 首屏右侧 6 张图自动轮播
-    // ==============================
-    (function initHeroCarousel() {
-      const slides = galleryItems.map(item => item.src);
-      const imgA = document.getElementById('heroSlideA');
-      const imgB = document.getElementById('heroSlideB');
-      const dotsWrap = document.getElementById('heroDots');
-      const box = document.getElementById('heroCarousel');
-      if (!imgA || !imgB || !dotsWrap) return;
+  async function loadDefaultBgImage() {
+    if (!defaultBgImg) {
+      defaultBgImg = await loadBgImage('./red-envelope-bg.jpg');
+      if (!defaultBgImg) defaultBgImg = await loadBgImage('./sheep-hero.jpg');
+    }
+    return defaultBgImg;
+  }
 
-      let current = 0;
-      let showingA = true;
-      let timer = null;
+  async function initBgAndDraw() {
+    activeBgImg = await loadDefaultBgImage();
+    drawPoster();
+  }
 
-      dotsWrap.innerHTML = slides.map((_, i) =>
-        `<button type="button" aria-label="第${i + 1}张" class="hero-dot h-2 rounded-full transition-all ${i === 0 ? 'w-5 bg-amber-300' : 'w-2 bg-white/45'}"></button>`
-      ).join('');
-      const dots = dotsWrap.querySelectorAll('.hero-dot');
+  async function restoreDefaultBackground() {
+    const version = ++bgLoadVersion;
+    const fileInput = document.getElementById('bgUpload');
+    const status = document.getElementById('bgStatus');
 
-      function showSlide(index) {
-        current = (index + slides.length) % slides.length;
-        const incoming = showingA ? imgB : imgA;
-        const outgoing = showingA ? imgA : imgB;
-        incoming.src = slides[current];
-        incoming.classList.remove('opacity-0');
-        incoming.classList.add('opacity-100');
-        outgoing.classList.remove('opacity-100');
-        outgoing.classList.add('opacity-0');
-        showingA = !showingA;
+    fileInput.value = '';
+    activeBgImg = null;
+    if (status) status.hidden = true;
 
-        dots.forEach((d, i) => {
-          d.className = `hero-dot h-2 rounded-full transition-all ${i === current ? 'w-5 bg-amber-300' : 'w-2 bg-white/45'}`;
-        });
-      }
+    const defaultImage = await loadDefaultBgImage();
+    if (version !== bgLoadVersion) return;
 
-      function start() { timer = setInterval(() => showSlide(current + 1), 3200); }
-      function stop() { clearInterval(timer); }
+    activeBgImg = defaultImage;
+    drawPoster();
+  }
 
-      dots.forEach((d, i) => d.addEventListener('click', () => { stop(); showSlide(i); start(); }));
-      box.addEventListener('mouseenter', stop);
-      box.addEventListener('mouseleave', start);
-      start();
-    })();
+  function drawCoverImage(ctx,img,W,H) {
+    const imgRatio = img.width/img.height;
+    const canvasRatio = W/H;
 
-    // ==============================
-    // 3. 中国红高端春联红包 Canvas 生成器
-    // ==============================
-    const couplets = [
-      { top: '三羊开泰', right: '美祥护体财源广', left: '善羊守秘福运长' },
-      { top: '我羊你啊', right: '聚是一团丁未火', left: '散是链上满天星' },
-      { top: '绵绵吉祥', right: '加密祝福无痕迹', left: '实时分红福满仓' }
-    ];
+    let sx=0,sy=0,sw=img.width,sh=img.height;
 
-    const easterEggs = {
-      '三羊开泰': '解锁彩蛋：单羊只是碎片，三羊聚首，才是开泰！',
-      '丁未大吉': '解锁彩蛋：2027 丁未阴火，不燃暴烈之火，只照长明之灯。',
-      '隐私向善': '解锁彩蛋：只留真话不留痕，善羊守护每一份链上温情。',
-      '我羊你啊': '解锁彩蛋：聚是一团丁未火，转发这张春联红包接福！'
-    };
-
-    let defaultBgImg = null;
-    let activeBgImg = null;
-    let bgLoadVersion = 0;
-
-    function loadBgImage(src) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
-        img.src = src;
-      });
+    if (imgRatio>canvasRatio) {
+      sw=img.height*canvasRatio;
+      sx=(img.width-sw)/2;
+    } else {
+      sh=img.width/canvasRatio;
+      sy=(img.height-sh)/2;
     }
 
-    async function loadDefaultBgImage() {
-      if (!defaultBgImg) {
-        defaultBgImg = await loadBgImage('./red-envelope-bg.jpg');
-        if (!defaultBgImg) defaultBgImg = await loadBgImage('./sheep-hero.jpg');
-      }
-      return defaultBgImg;
+    ctx.drawImage(img,sx,sy,sw,sh,0,0,W,H);
+  }
+
+  function drawPoster() {
+    const canvas = document.getElementById('posterCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const W=canvas.width,H=canvas.height;
+    const idx=Number(document.getElementById('coupletSelect').value)||0;
+    const cp=couplets[idx];
+
+    const codeword=document.getElementById('codewordInput').value.trim()||'三羊开泰';
+    const sender=document.getElementById('senderInput').value.trim()||'三羊社区成员';
+
+    const redGrad=ctx.createLinearGradient(0,0,0,H);
+    redGrad.addColorStop(0,'#9e1120');
+    redGrad.addColorStop(.5,'#7a0a16');
+    redGrad.addColorStop(1,'#4a040c');
+
+    ctx.fillStyle=redGrad;
+    ctx.fillRect(0,0,W,H);
+
+    if (activeBgImg) {
+      drawCoverImage(ctx,activeBgImg,W,H);
+
+      const topMask=ctx.createLinearGradient(0,0,0,220);
+      topMask.addColorStop(0,'rgba(110,8,18,.88)');
+      topMask.addColorStop(1,'rgba(110,8,18,0)');
+
+      ctx.fillStyle=topMask;
+      ctx.fillRect(0,0,W,220);
+
+      const bottomMask=ctx.createLinearGradient(0,H-270,0,H);
+      bottomMask.addColorStop(0,'rgba(90,6,14,0)');
+      bottomMask.addColorStop(.55,'rgba(90,6,14,.85)');
+      bottomMask.addColorStop(1,'rgba(70,4,10,.96)');
+
+      ctx.fillStyle=bottomMask;
+      ctx.fillRect(0,H-270,W,270);
     }
 
-    async function initBgAndDraw() {
-      activeBgImg = await loadDefaultBgImage();
-      drawPoster();
-    }
+    // 双层烫金边框
+    ctx.strokeStyle='rgba(248,217,124,.92)';
+    ctx.lineWidth=5;
+    ctx.strokeRect(24,24,W-48,H-48);
 
-    async function restoreDefaultBackground() {
-      const version = ++bgLoadVersion;
-      const fileInput = document.getElementById('bgUpload');
-      const status = document.getElementById('bgStatus');
+    ctx.strokeStyle='rgba(248,217,124,.52)';
+    ctx.lineWidth=1.5;
+    ctx.strokeRect(36,36,W-72,H-72);
 
-      // 清除文件选择与自定义状态；重复点击也安全。
-      fileInput.value = '';
-      activeBgImg = null;
-      if (status) status.hidden = true;
+    ctx.textAlign='center';
+    ctx.fillStyle='#ffe599';
+    ctx.font='bold 22px "Noto Sans SC",sans-serif';
+    ctx.fillText('2027 丁未火羊年 · $三羊 ($SANYANG)',W/2,82);
 
-      const defaultImage = await loadDefaultBgImage();
-      if (version !== bgLoadVersion) return;
-      activeBgImg = defaultImage;
-      drawPoster();
-    }
+    // 横批
+    ctx.fillStyle='rgba(145,14,26,.92)';
+    ctx.strokeStyle='#f8d97c';
+    ctx.lineWidth=3;
 
-    function drawCoverImage(ctx, img, W, H) {
-      const imgRatio = img.width / img.height;
-      const canvasRatio = W / H;
-      let sx = 0, sy = 0, sw = img.width, sh = img.height;
-      if (imgRatio > canvasRatio) {
-        sw = img.height * canvasRatio;
-        sx = (img.width - sw) / 2;
-      } else {
-        sh = img.width / canvasRatio;
-        sy = (img.height - sh) / 2;
-      }
-      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
-    }
+    ctx.beginPath();
+    ctx.roundRect(W/2-165,106,330,82,14);
+    ctx.fill();
+    ctx.stroke();
 
-    function drawPoster() {
-      const canvas = document.getElementById('posterCanvas');
-      const ctx = canvas.getContext('2d');
-      const W = canvas.width, H = canvas.height;
-      const idx = Number(document.getElementById('coupletSelect').value) || 0;
-      const cp = couplets[idx];
-      const codeword = document.getElementById('codewordInput').value.trim() || '三羊开泰';
-      const sender = document.getElementById('senderInput').value.trim() || '三羊社区成员';
+    ctx.fillStyle='#fff6d6';
+    ctx.font='900 50px "Noto Serif SC",serif';
+    ctx.fillText(cp.top,W/2,165);
 
-      // 喜庆中国红底色兜底 + 高清底图满版铺开
-      const redGrad = ctx.createLinearGradient(0, 0, 0, H);
-      redGrad.addColorStop(0, '#9e1120');
-      redGrad.addColorStop(0.5, '#7a0a16');
-      redGrad.addColorStop(1, '#4a040c');
-      ctx.fillStyle = redGrad;
-      ctx.fillRect(0, 0, W, H);
+    // 左右春联
+    function drawVerticalCouplet(x,text) {
+      ctx.fillStyle='rgba(130,10,22,.86)';
+      ctx.strokeStyle='rgba(248,217,124,.88)';
+      ctx.lineWidth=2.5;
 
-      if (activeBgImg) {
-        drawCoverImage(ctx, activeBgImg, W, H);
-        const topMask = ctx.createLinearGradient(0, 0, 0, 220);
-        topMask.addColorStop(0, 'rgba(110, 8, 18, 0.88)');
-        topMask.addColorStop(1, 'rgba(110, 8, 18, 0)');
-        ctx.fillStyle = topMask;
-        ctx.fillRect(0, 0, W, 220);
-
-        const bottomMask = ctx.createLinearGradient(0, H - 270, 0, H);
-        bottomMask.addColorStop(0, 'rgba(90, 6, 14, 0)');
-        bottomMask.addColorStop(0.55, 'rgba(90, 6, 14, 0.85)');
-        bottomMask.addColorStop(1, 'rgba(70, 4, 10, 0.96)');
-        ctx.fillStyle = bottomMask;
-        ctx.fillRect(0, H - 270, W, 270);
-      }
-
-      // 奢华双层烫金边框
-      ctx.strokeStyle = 'rgba(248, 217, 124, 0.92)';
-      ctx.lineWidth = 5;
-      ctx.strokeRect(24, 24, W - 48, H - 48);
-      ctx.strokeStyle = 'rgba(248, 217, 124, 0.52)';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(36, 36, W - 72, H - 72);
-
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#ffe599';
-      ctx.font = 'bold 22px "Noto Sans SC", sans-serif';
-      ctx.fillText('2027 丁未火羊年 · $三羊 ($SANYANG)', W / 2, 82);
-
-      // 中国红烫金横批牌匾
-      ctx.fillStyle = 'rgba(145, 14, 26, 0.92)';
-      ctx.strokeStyle = '#f8d97c';
-      ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.roundRect(W / 2 - 165, 106, 330, 82, 14);
+      ctx.roundRect(x-36,250,72,410,14);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#fff6d6';
-      ctx.font = '900 50px "Noto Serif SC", serif';
-      ctx.fillText(cp.top, W / 2, 165);
+      ctx.fillStyle='#fff3c4';
+      ctx.font='bold 34px "Noto Serif SC",serif';
 
-      // 左右竖排红底金边春联
-      function drawVerticalCouplet(x, text) {
-        ctx.fillStyle = 'rgba(130, 10, 22, 0.86)';
-        ctx.strokeStyle = 'rgba(248, 217, 124, 0.88)';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.roundRect(x - 36, 250, 72, 410, 14);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = '#fff3c4';
-        ctx.font = 'bold 34px "Noto Serif SC", serif';
-        text.split('').forEach((ch, i) => ctx.fillText(ch, x, 308 + i * 54));
-      }
-      drawVerticalCouplet(86, cp.right);
-      drawVerticalCouplet(W - 86, cp.left);
-
-      // 底部信息与暗纹口令
-      ctx.fillStyle = '#fff6d6';
-      ctx.font = 'bold 30px "Noto Serif SC", serif';
-      ctx.fillText('把祝福加密 · 把幸运上链', W / 2, H - 150);
-
-      ctx.fillStyle = '#ffd966';
-      ctx.font = '600 22px "Noto Sans SC", sans-serif';
-      ctx.fillText(`新春寄语来自：${sender}`, W / 2, H - 108);
-
-      ctx.fillStyle = 'rgba(255, 245, 214, 0.85)';
-      ctx.font = '17px "Noto Sans SC", sans-serif';
-      ctx.fillText('转发此图 + @一位羊年好友，评论区回复暗纹口令接福', W / 2, H - 72);
-
-      ctx.fillStyle = 'rgba(248, 217, 124, 0.65)';
-      ctx.font = '14px monospace';
-      ctx.fillText(`SECRET_TOKEN :: [ ${codeword} ] :: FAIR LAUNCH ON FLAP`, W / 2, H - 48);
-
-      document.getElementById('eggHint').textContent =
-        easterEggs[codeword] || `已将隐藏口令「${codeword}」压印进海报底部暗纹，导出 PNG 即可发群对暗号。`;
-
-      // 用真实 PNG 图片呈现预览，iPhone Safari 可直接长按存储图像。
-      const preview = document.getElementById('posterPreview');
-      if (preview) preview.src = canvas.toDataURL('image/png');
+      text.split('').forEach((ch,i) => {
+        ctx.fillText(ch,x,308+i*54);
+      });
     }
 
-    document.getElementById('bgUpload').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const version = ++bgLoadVersion;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          if (version !== bgLoadVersion) return;
-          activeBgImg = img;
-          const status = document.getElementById('bgStatus');
-          if (status) status.hidden = false;
-          drawPoster();
-        };
-        img.onerror = () => {
-          if (version === bgLoadVersion) {
-            e.target.value = '';
-            const status = document.getElementById('bgStatus');
-            if (status) status.hidden = true;
-          }
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
+    drawVerticalCouplet(86,cp.right);
+    drawVerticalCouplet(W-86,cp.left);
 
-    document.getElementById('resetBgBtn').addEventListener('click', restoreDefaultBackground);
+    // 底部信息
+    ctx.fillStyle='#fff6d6';
+    ctx.font='bold 30px "Noto Serif SC",serif';
+    ctx.fillText('把祝福加密 · 把幸运上链',W/2,H-150);
 
-    document.getElementById('randomCoupletBtn').addEventListener('click', () => {
-      const sel = document.getElementById('coupletSelect');
-      sel.value = (Number(sel.value) + 1) % couplets.length;
-      drawPoster();
-    });
+    ctx.fillStyle='#ffd966';
+    ctx.font='600 22px "Noto Sans SC",sans-serif';
+    ctx.fillText(`新春寄语来自：${sender}`,W/2,H-108);
 
-    document.getElementById('coupletSelect').addEventListener('change', drawPoster);
-    document.getElementById('renderPosterBtn').addEventListener('click', drawPoster);
-    document.getElementById('codewordInput').addEventListener('input', drawPoster);
-    document.getElementById('senderInput').addEventListener('input', drawPoster);
-    document.getElementById('downloadPosterBtn').addEventListener('click', async () => {
-      const canvas = document.getElementById('posterCanvas');
-      const filename = `SANYANG-高端春联红包-${Date.now()}.png`;
-      const fallbackDownload = (blob) => {
-        const objectUrl = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.download = filename;
-        link.href = objectUrl;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+    ctx.fillStyle='rgba(255,245,214,.85)';
+    ctx.font='17px "Noto Sans SC",sans-serif';
+    ctx.fillText('转发此图 + @一位羊年好友，评论区回复暗纹口令接福',W/2,H-72);
+
+    ctx.fillStyle='rgba(248,217,124,.65)';
+    ctx.font='14px monospace';
+    ctx.fillText(`SECRET_TOKEN :: [ ${codeword} ] :: FAIR LAUNCH ON FLAP`,W/2,H-48);
+
+    document.getElementById('eggHint').textContent =
+      easterEggs[codeword] || `已将隐藏口令「${codeword}」压印进海报底部暗纹，导出 PNG 即可发群对暗号。`;
+
+    const preview=document.getElementById('posterPreview');
+    if (preview) preview.src=canvas.toDataURL('image/png');
+  }
+
+  document.getElementById('bgUpload').addEventListener('change',e => {
+    const file=e.target.files[0];
+    if (!file) return;
+
+    const version=++bgLoadVersion;
+    const reader=new FileReader();
+
+    reader.onload=ev => {
+      const img=new Image();
+
+      img.onload=() => {
+        if (version!==bgLoadVersion) return;
+
+        activeBgImg=img;
+
+        const status=document.getElementById('bgStatus');
+        if (status) status.hidden=false;
+
+        drawPoster();
       };
 
-      try {
-        const blob = await new Promise((resolve, reject) => {
-          canvas.toBlob((result) => result ? resolve(result) : reject(new Error('PNG 导出失败')), 'image/png');
-        });
-        const file = new File([blob], filename, { type: 'image/png' });
-
-        // iOS Safari：优先走系统分享菜单，用户可选择“存储图像”。
-        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({ files: [file], title: '三羊新春海报' });
-            return;
-          } catch (shareError) {
-            // 用户主动关闭分享面板时不再触发下载；其他分享失败则走下载兜底。
-            if (shareError && shareError.name === 'AbortError') return;
-          }
+      img.onerror=() => {
+        if (version===bgLoadVersion) {
+          e.target.value='';
+          const status=document.getElementById('bgStatus');
+          if (status) status.hidden=true;
         }
+      };
 
-        fallbackDownload(blob);
-      } catch (error) {
-        // 旧浏览器若不支持 toBlob，退回 data URL 下载。
-        const link = document.createElement('a');
-        link.download = filename;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
+      img.src=ev.target.result;
+    };
+
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('resetBgBtn').addEventListener('click',restoreDefaultBackground);
+
+  document.getElementById('randomCoupletBtn').addEventListener('click',() => {
+    const sel=document.getElementById('coupletSelect');
+    sel.value=(Number(sel.value)+1)%couplets.length;
+    drawPoster();
+  });
+
+  document.getElementById('coupletSelect').addEventListener('change',drawPoster);
+  document.getElementById('renderPosterBtn').addEventListener('click',drawPoster);
+  document.getElementById('codewordInput').addEventListener('input',drawPoster);
+  document.getElementById('senderInput').addEventListener('input',drawPoster);
+
+  document.getElementById('downloadPosterBtn').addEventListener('click',async () => {
+    const canvas=document.getElementById('posterCanvas');
+    const filename=`SANYANG-高端春联红包-${Date.now()}.png`;
+
+    const fallbackDownload=blob => {
+      const objectUrl=URL.createObjectURL(blob);
+      const link=document.createElement('a');
+
+      link.download=filename;
+      link.href=objectUrl;
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl),1500);
+    };
+
+    try {
+      const blob=await new Promise((resolve,reject) => {
+        canvas.toBlob(result => result?resolve(result):reject(new Error('PNG 导出失败')),'image/png');
+      });
+
+      const file=new File([blob],filename,{type:'image/png'});
+
+      if (navigator.share && navigator.canShare && navigator.canShare({files:[file]})) {
+        try {
+          await navigator.share({files:[file],title:'三羊新春海报'});
+          return;
+        } catch (shareError) {
+          if (shareError && shareError.name==='AbortError') return;
+        }
       }
-    });
 
-    renderGallery('all');
-    initBgAndDraw();
-  </script>
+      fallbackDownload(blob);
+    } catch (error) {
+      const link=document.createElement('a');
+      link.download=filename;
+      link.href=canvas.toDataURL('image/png');
+      link.click();
+    }
+  });
+
+  renderGallery('all');
+  initBgAndDraw();
+</script>
 </body>
 </html>
