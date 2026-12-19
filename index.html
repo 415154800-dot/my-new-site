@@ -508,6 +508,74 @@
       footer .footer-copy { max-width: 340px; margin-inline: auto; }
     }
 
+
+    /* ===== Unified champagne glass finish ===== */
+    .luxury-card, .poster-preview-shell, .bg-control-group,
+    .glass-button, .telegram-icon-btn, .telegram-footer-btn {
+      border: 1px solid rgba(232, 201, 142, 0.16) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0,0,0,.20);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    .luxury-card, .poster-preview-shell { border-radius: 16px !important; }
+    .glass-button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 42px; padding: 10px 14px;
+      border-radius: 12px !important;
+      color: #E8C98E;
+      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+      font-weight: 600; line-height: 1.25;
+      transition: transform .16s ease, background .2s ease, border-color .2s ease;
+      cursor: pointer;
+    }
+    .glass-button:hover { background: rgba(232,201,142,.085); }
+    .glass-button:active, .btn-gold:active, .telegram-icon-btn:active,
+    .telegram-footer-btn:active { transform: scale(.98); }
+    .btn-gold {
+      border: 1px solid rgba(232,201,142,.28);
+      background:
+        linear-gradient(118deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 38%),
+        linear-gradient(135deg, #F0DDB9 0%, #D8B978 52%, #B99150 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.42), 0 5px 16px rgba(200,164,100,.13);
+      transition: transform .16s ease, filter .2s ease, box-shadow .2s ease;
+    }
+    .btn-gold:hover { filter: brightness(1.035); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 7px 20px rgba(200,164,100,.17); }
+    .bg-control-group {
+      padding: 13px; border-radius: 16px;
+      background: rgba(255,255,255,.025);
+    }
+    .bg-control-row { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .bg-control-row input { min-width: 0; flex: 1 1 auto; }
+    .reset-bg-btn { flex: 0 0 auto; white-space: nowrap; font-size: 11px; }
+    .bg-status {
+      margin: 8px 0 0; color: rgba(232,201,142,.78);
+      font-size: 10px; line-height: 1.4;
+    }
+    .save-hint {
+      margin: -5px 1px 0; color: rgba(220,220,220,.48);
+      font-size: 9px; line-height: 1.5; letter-spacing: .01em;
+    }
+    .poster-preview-shell {
+      padding: 10px !important;
+      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
+    }
+    .poster-preview-image {
+      display: block; width: 100%; height: auto;
+      border: 1px solid rgba(232,201,142,.16);
+      border-radius: 12px !important;
+      -webkit-touch-callout: default;
+      user-select: auto; -webkit-user-select: auto;
+      touch-action: pan-y;
+    }
+    @media (max-width: 767px) {
+      .bg-control-group { padding: 12px !important; }
+      .bg-control-row { gap: 7px !important; }
+      .reset-bg-btn { padding: 9px 10px !important; font-size: 10px !important; }
+      .poster-preview-shell { padding: 9px !important; }
+      #red-envelope .flex.flex-wrap.gap-3 button { border-radius: 12px !important; }
+      .save-hint { font-size: 9px !important; }
+    }
+
   </style>
 </head>
 <body class="imperial-bg min-h-screen selection:bg-amber-400/30 selection:text-amber-200">
@@ -766,23 +834,30 @@
               </div>
             </div>
 
-            <div>
+            <div class="bg-control-group">
               <label class="block text-xs text-amber-200/85 mb-1.5">自定义底图（默认自动加载 red-envelope-bg.jpg）</label>
-              <input id="bgUpload" type="file" accept="image/*"
-                class="w-full text-xs text-amber-100/80 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-400/20 file:text-amber-200 hover:file:bg-amber-400/30 cursor-pointer">
+              <div class="bg-control-row">
+                <input id="bgUpload" type="file" accept="image/*"
+                  class="w-full text-xs text-amber-100/80 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-400/20 file:text-amber-200 hover:file:bg-amber-400/30 cursor-pointer">
+                <button id="resetBgBtn" type="button" class="glass-button reset-bg-btn">恢复默认底图</button>
+              </div>
+              <p id="bgStatus" class="bg-status" aria-live="polite" hidden>已选自定义底图</p>
             </div>
 
             <div class="flex flex-wrap gap-3 pt-1">
               <button id="renderPosterBtn" type="button" class="btn-gold flex-1 py-3 rounded-xl text-sm">刷新生成海报</button>
-              <button id="downloadPosterBtn" type="button" class="flex-1 py-3 rounded-xl text-sm border border-amber-300/50 text-amber-100 hover:bg-amber-400/10 transition">下载高清 PNG</button>
+              <button id="downloadPosterBtn" type="button" class="glass-button flex-1 py-3 rounded-xl text-sm">下载高清 PNG / 保存到相册</button>
             </div>
+            <p class="save-hint">iPhone 点击保存后选“存储图像”，或长按下方海报直接存入相册</p>
             <p id="eggHint" class="text-xs text-amber-300/90"></p>
           </div>
         </div>
 
         <div class="lg:col-span-7 flex justify-center">
-          <div class="luxury-card rounded-[28px] p-4 max-w-md w-full">
-            <canvas id="posterCanvas" width="900" height="1000" class="w-full h-auto rounded-2xl border border-amber-300/45 shadow-2xl"></canvas>
+          <div class="poster-preview-shell luxury-card rounded-[28px] p-4 max-w-md w-full">
+            <canvas id="posterCanvas" width="900" height="1000" class="hidden" aria-hidden="true"></canvas>
+            <img id="posterPreview" src="" alt="三羊新春春联红包海报，可长按保存到相册"
+                 class="poster-preview-image w-full h-auto rounded-2xl" draggable="false">
           </div>
         </div>
       </div>
@@ -995,7 +1070,10 @@
       '我羊你啊': '解锁彩蛋：聚是一团丁未火，转发这张春联红包接福！'
     };
 
-    let customBgImg = null;
+    let defaultBgImg = null;
+    let activeBgImg = null;
+    let bgLoadVersion = 0;
+
     function loadBgImage(src) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -1005,11 +1083,32 @@
       });
     }
 
-    async function initBgAndDraw() {
-      if (!customBgImg) {
-        customBgImg = await loadBgImage('./red-envelope-bg.jpg');
-        if (!customBgImg) customBgImg = await loadBgImage('./sheep-hero.jpg');
+    async function loadDefaultBgImage() {
+      if (!defaultBgImg) {
+        defaultBgImg = await loadBgImage('./red-envelope-bg.jpg');
+        if (!defaultBgImg) defaultBgImg = await loadBgImage('./sheep-hero.jpg');
       }
+      return defaultBgImg;
+    }
+
+    async function initBgAndDraw() {
+      activeBgImg = await loadDefaultBgImage();
+      drawPoster();
+    }
+
+    async function restoreDefaultBackground() {
+      const version = ++bgLoadVersion;
+      const fileInput = document.getElementById('bgUpload');
+      const status = document.getElementById('bgStatus');
+
+      // 清除文件选择与自定义状态；重复点击也安全。
+      fileInput.value = '';
+      activeBgImg = null;
+      if (status) status.hidden = true;
+
+      const defaultImage = await loadDefaultBgImage();
+      if (version !== bgLoadVersion) return;
+      activeBgImg = defaultImage;
       drawPoster();
     }
 
@@ -1044,8 +1143,8 @@
       ctx.fillStyle = redGrad;
       ctx.fillRect(0, 0, W, H);
 
-      if (customBgImg) {
-        drawCoverImage(ctx, customBgImg, W, H);
+      if (activeBgImg) {
+        drawCoverImage(ctx, activeBgImg, W, H);
         const topMask = ctx.createLinearGradient(0, 0, 0, 220);
         topMask.addColorStop(0, 'rgba(110, 8, 18, 0.88)');
         topMask.addColorStop(1, 'rgba(110, 8, 18, 0)');
@@ -1122,19 +1221,39 @@
 
       document.getElementById('eggHint').textContent =
         easterEggs[codeword] || `已将隐藏口令「${codeword}」压印进海报底部暗纹，导出 PNG 即可发群对暗号。`;
+
+      // 用真实 PNG 图片呈现预览，iPhone Safari 可直接长按存储图像。
+      const preview = document.getElementById('posterPreview');
+      if (preview) preview.src = canvas.toDataURL('image/png');
     }
 
     document.getElementById('bgUpload').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      const version = ++bgLoadVersion;
       const reader = new FileReader();
       reader.onload = (ev) => {
         const img = new Image();
-        img.onload = () => { customBgImg = img; drawPoster(); };
+        img.onload = () => {
+          if (version !== bgLoadVersion) return;
+          activeBgImg = img;
+          const status = document.getElementById('bgStatus');
+          if (status) status.hidden = false;
+          drawPoster();
+        };
+        img.onerror = () => {
+          if (version === bgLoadVersion) {
+            e.target.value = '';
+            const status = document.getElementById('bgStatus');
+            if (status) status.hidden = true;
+          }
+        };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     });
+
+    document.getElementById('resetBgBtn').addEventListener('click', restoreDefaultBackground);
 
     document.getElementById('randomCoupletBtn').addEventListener('click', () => {
       const sel = document.getElementById('coupletSelect');
@@ -1146,12 +1265,45 @@
     document.getElementById('renderPosterBtn').addEventListener('click', drawPoster);
     document.getElementById('codewordInput').addEventListener('input', drawPoster);
     document.getElementById('senderInput').addEventListener('input', drawPoster);
-    document.getElementById('downloadPosterBtn').addEventListener('click', () => {
+    document.getElementById('downloadPosterBtn').addEventListener('click', async () => {
       const canvas = document.getElementById('posterCanvas');
-      const link = document.createElement('a');
-      link.download = `SANYANG-高端春联红包-${Date.now()}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+      const filename = `SANYANG-高端春联红包-${Date.now()}.png`;
+      const fallbackDownload = (blob) => {
+        const objectUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = objectUrl;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+      };
+
+      try {
+        const blob = await new Promise((resolve, reject) => {
+          canvas.toBlob((result) => result ? resolve(result) : reject(new Error('PNG 导出失败')), 'image/png');
+        });
+        const file = new File([blob], filename, { type: 'image/png' });
+
+        // iOS Safari：优先走系统分享菜单，用户可选择“存储图像”。
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: '三羊新春海报' });
+            return;
+          } catch (shareError) {
+            // 用户主动关闭分享面板时不再触发下载；其他分享失败则走下载兜底。
+            if (shareError && shareError.name === 'AbortError') return;
+          }
+        }
+
+        fallbackDownload(blob);
+      } catch (error) {
+        // 旧浏览器若不支持 toBlob，退回 data URL 下载。
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      }
     });
 
     renderGallery('all');
